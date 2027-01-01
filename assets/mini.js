@@ -61,7 +61,7 @@
   /* в окне сверху само место: его фото, название и когда оно на связи. Кто пишет, видно у сообщений */
   EV.placeHead = (key) => { const { x } = whoOf(key), l = EV.live(x), f = EV.pk.faceBy(x); return `<div class="mc__w mc__w--at${l.on ? ' is-live' : ''}" data-who="${key}"><span class="mc__a">${av({ ...f, photo: (x.photos || [])[0] || x.cover || f.photo })}</span><div class="mc__n"><b>${esc(x.name)}</b><small class="mc__l">${EV.liveTag(x)}</small></div><button class="icon-btn mc__o" type="button" data-act="write" data-v="${key}" aria-label="Открыть переписку">${icon('i-expand')}</button></div>`; };
   /* кто пишет: маленькое лицо и имя над сообщением. Ведущий и фотограф пишут сами, их имя уже в шапке */
-  EV.byOf = (key) => { const w = whoOf(key); return w && w.name !== w.x.name ? `<span class="tm__by">${av(w.who)}${esc(w.name)}</span>` : ''; };
+  EV.byOf = (key) => { const w = whoOf(key); return w && w.name !== w.x.name ? `<span class="tm__by">${av(w.who)}${esc(w.name.split(' ')[0])}</span>` : ''; };
   /* когда поздоровался: в ту минуту, когда переписку открыли, и не позже первого письма */
   EV.hiAt = (key) => {
     const H = S.hiAt || (S.hiAt = {}), f = talkOf(key).msgs[0], day = (t) => new Date(t).toDateString(), top = f ? f.ts : Date.now();

@@ -17,6 +17,8 @@
   -webkit-mask-image: var(--m); mask-image: var(--m);
 }
 .quiz__in { display: block; width: min(47.5rem, 100% - 2 * var(--pad)); margin: 0 auto; padding: clamp(1rem, 4.6vh, 3.5rem) 0 2rem; }
+/* заголовок у всех вопросов на четверти окна. --q: сколько занимают шапка, самый высокий вопрос и нижняя строка, чтобы он помещался без прокрутки */
+@media (min-width: 761px) { .quiz__in:has(> .ask:first-child) { padding-top: clamp(1rem, min(25vh - var(--head), (100vh - var(--q, 44.75rem)) * .72), 14rem); } }
 .quiz__f { position: relative; z-index: 2; }
 .quiz__fi { display: flex; align-items: center; gap: 1.5rem; width: min(47.5rem, 100% - 2 * var(--pad)); min-height: 6rem; margin: 0 auto; padding: .5rem 0 1.5rem; }
 .quiz__fi:empty { display: none; }
@@ -266,7 +268,7 @@
 /* ноутбук: дата и бюджет помещаются целиком, без прокрутки */
 @media (min-width: 761px) and (max-height: 748.2px), (min-width: 761px) and (max-height: 870px) and (min-aspect-ratio: 1470/870), (min-width: 761px) and (max-width: 1099.98px) and (max-height: 870px), (min-width: 761px) and (max-height: 870px) and (hover: none), (min-width: 761px) and (max-height: 870px) and (pointer: coarse) {
   .quiz__in { padding: .75rem 0 1rem; }
-  .quiz__in:has(> .ask:first-child) { padding-top: clamp(1rem, 50vh - 18.125rem, 2.75rem); }
+  .quiz__in { --q: 40.25rem; }
   .said { margin-bottom: .875rem; }
   .said p { padding: .625rem 1.125rem; }
   .said .lnk { margin-top: .125rem; }
@@ -286,6 +288,7 @@
 @media (min-width: 761px) and (max-height: 645px), (min-width: 761px) and (max-height: 750px) and (min-aspect-ratio: 1470/750), (min-width: 761px) and (max-width: 1099.98px) and (max-height: 750px), (min-width: 761px) and (max-height: 750px) and (hover: none), (min-width: 761px) and (max-height: 750px) and (pointer: coarse) {
   .mt__h { font-size: 2rem; }
   .quiz__top { height: 4.25rem; }
+  .quiz__in { --q: 35.25rem; }
   .quiz__in:has(.said) { padding-top: .25rem; }
   .said { margin-bottom: .375rem; }
   .said .lnk { min-height: 1.75rem; }

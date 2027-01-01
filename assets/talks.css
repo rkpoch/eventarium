@@ -3,7 +3,11 @@
 .tk__lt h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 500; letter-spacing: -.03em; }
 .tk__g { margin: 1.375rem .75rem .375rem; font-size: .9375rem; line-height: 1.3; font-weight: 400; color: var(--ink-3); }
 .tk__r { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: .875rem; row-gap: .1875rem; align-content: center; width: 100%; min-height: 4.25rem; padding: .625rem .75rem; border-radius: 1.125rem; text-align: left; transition: background .2s, box-shadow .2s; }
-.tk__r .av, .tk__bf { grid-row: 1 / 3; align-self: center; }
+.tk__r > .av, .tk__av, .tk__bf { grid-row: 1 / 3; align-self: center; }
+/* в сети: точка на краю фото. Вокруг неё вырез, поэтому она одинаково стоит на сером, под курсором и на белом */
+.tk__av { position: relative; }
+.tk__av i { position: absolute; right: .09375rem; bottom: .09375rem; width: .6875rem; height: .6875rem; border-radius: 50%; background: #22A565; }
+.tk__av:has(i) .av { -webkit-mask-image: radial-gradient(circle at calc(100% - .4375rem) calc(100% - .4375rem), transparent .5rem, #000 .53125rem); mask-image: radial-gradient(circle at calc(100% - .4375rem) calc(100% - .4375rem), transparent .5rem, #000 .53125rem); }
 .tk__bf { display: grid; place-items: center; width: 3rem; height: 3rem; }
 .tk__bf .bf { width: 2.375rem; height: auto; }
 .tk__rn { display: flex; flex-wrap: wrap; column-gap: .5rem; height: 1.375rem; overflow: hidden; line-height: 1.375rem; }

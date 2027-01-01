@@ -46,7 +46,7 @@
 
   /* ---------------- список: группы те же, что в смете ---------------- */
   const queue = () => [...(S.queue || []), ...(S.replies || []).filter((r) => !r.th || EV.settled(r.key))];
-  const typing = (x) => queue().some((r) => r.key === x && r.at - Date.now() < 2400);
+  const typers = () => queue().filter((r) => r.at - Date.now() < 2400).map((r) => r.key), typing = (x) => typers().includes(x);
   /* свободен ли в наши дни: те же слова, что на карточке; не поместимся — важнее даты. short: в списке и на телефоне без перечня дней, он не помещается */
   const dayTxt = (v, short) => {
     const { st, f } = EV.avail(v.key), g = S.brief.guests, some = st === 'free' && S.brief.dateMode !== 'date'; if ((EV.getOf(...v.key.split('/')) || {}).cap < g) return `Не вмещает ${EV.guestsTxt(g)}`;
@@ -82,9 +82,11 @@
     /* коротко, на чём остановились: выбран, ждём ответ, свободен или занят */
     return holds(v) ? setTxt(v) : EV.avail(v.key).st === 'wait' || (m && m.w === 'me') ? 'Ждём ответ' : dayTxt(v, 1) || unasked(v.key) || t;
   };
+  /* ещё не писали: второй строкой его первая реплика, та же, что стоит в переписке */
+  const hello = (v) => (v.off || v.k.msgs.length ? '' : EV.hiOf(v.key).replace(/^Здравствуйте! (?=.)/, ''));
   const row = (v, role) => {
-    const n = news(v.k), m = last(v.k), t = line(v);
-    return `<button class="tk__r" type="button" data-act="talk" data-v="${v.key}"${v.key === key() && !at ? ' aria-current="true"' : ''}>${av(v)}<span class="tk__rn"><b>${ty(esc(v.name))}</b>${role ? `<small>${esc(v.role)}</small>` : ''}</span><time class="num">${m ? stamp(m) : ''}</time><span class="tk__rl${n || dealOf(v) === 'ask' || dealOf(v) === 'no' ? ' is-new' : ''}">${t ? esc(t) : EV.liveTag(v)}</span>${n ? `<i class="tk__n num">${n}<span class="sr"> ${plural(n, ['новое', 'новых', 'новых'])}</span></i>` : ''}</button>`;
+    const n = news(v.k), m = last(v.k), now = line(v), hi = now ? '' : hello(v);
+    return `<button class="tk__r" type="button" data-act="talk" data-v="${v.key}"${v.key === key() && !at ? ' aria-current="true"' : ''}><span class="tk__av">${av(v)}${!v.off && EV.live(v).on ? '<i role="img" aria-label="В сети"></i>' : ''}</span><span class="tk__rn"><b>${ty(esc(v.name))}</b>${role ? `<small>${esc(v.role)}</small>` : ''}</span><time class="num">${m ? stamp(m) : hi ? EV.hiAt(v.key) : ''}</time><span class="tk__rl${n || dealOf(v) === 'ask' || dealOf(v) === 'no' ? ' is-new' : ''}">${esc(now || hi)}</span>${n ? `<i class="tk__n num">${n}<span class="sr"> ${plural(n, ['новое', 'новых', 'новых'])}</span></i>` : ''}</button>`;
   };
   const GR = [['venue'], ['catering'], ['host', 'photo', 'video', 'music', 'coord'], ['decor', 'tech'], ['agency']], groups = () => (led() ? [GR[4], ...GR.slice(0, 4)] : GR);
   const title = (i, L) => { const has = (id) => L.some((v) => v.id === id), many = L.length > 1; return [many ? 'Площадки' : L[0].role, 'Кейтеринг', 'Команда', has('decor') ? (has('tech') ? 'Оформление и техника' : 'Оформление') : 'Техника', many ? 'Агентства' : 'Агентство'][i]; };
@@ -198,7 +200,7 @@
   const body = (m, H) => `${m.ph ? `<div class="mph">${m.ph.map((s) => `<img src="${s}" alt="Фото">`).join('')}</div>` : ''}${m.file ? `<div class="tm__f">${icon('i-doc', 22)}<span><b>${m.t ? esc(m.file.n) : paint(m.file.n, H)}</b><small>${esc(m.file.s)}</small></span></div>` : ''}${m.t ? `<p>${paint(m.t, H)}</p>` : ''}`;
   const feed = (v) => {
     /* первой, как и на странице варианта, стоит его реплика */
-    const M = EV.shownMsgs(v.key, v.k.msgs), hi = EV.hiOf(v.key), by = EV.byOf(v.key), hello1 = hi ? `<div class="tm tm--them">${by}<p>${ty(esc(hi))}</p><time class="num">${EV.hiAt(v.key)}</time></div>` : '', wait = typing(v.key) && !v.off ? `<div class="tm tm--them tm--dots" role="status" aria-label="Печатает">${M.length && M[M.length - 1].w === 'them' ? '' : by}<p><i></i><i></i><i></i></p></div>` : ''; if (!M.length) return intro(v) + hello1 + wait;
+    const M = EV.shownMsgs(v.key, v.k.msgs), hi = EV.hiOf(v.key), by = EV.byOf(v.key), hello1 = hi ? `<div class="tm tm--them">${by}<p>${ty(esc(hi))}</p><time class="num">${EV.hiAt(v.key)}</time></div>` : '', wait = typing(v.key) && !v.off ? `<div class="tm tm--them tm--dots" role="status" aria-label="Печатает">${(M.length ? M[M.length - 1].w === 'them' : hi) ? '' : by}<p><i></i><i></i><i></i></p></div>` : ''; if (!M.length) return intro(v) + hello1 + wait;
     const days = new Set(M.map((m) => dayKey(m.ts))).size > 1 || dayKey(M[0].ts) !== dayKey(), lastB = M.reduce((r, m, i) => (m.b ? i : r), -1), lastG = M.reduce((r, m, i) => (m.go ? i : r), -1), rd = heard(M);
     let day = '';
     return M.map((m, i) => {
@@ -914,7 +916,7 @@
     const t = String(text || '').trim(), v = t && room(x); if (!v || v.off) return false;
     deliver(v, t); EV.persist(); return true;
   };
-  EV.typingTo = (x) => typing(x);
+  EV.typingTo = (x) => typing(x); EV.typers = typers;
 
   /* выбрали: сообщаем об этом сами, если ещё не писали, и он один раз отвечает. Пока выбор можно вернуть, молчим */
   const thanks = (v, ms) => {

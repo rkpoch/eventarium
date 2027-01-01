@@ -10,7 +10,7 @@
   const hour = () => (EV.hour === undefined ? new Date().getHours() : EV.hour);
   const seed = (s) => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
   const whoIs = (x) => { const id = (x.key ? x.key.split('/')[1] : x.id) || x.name; return id === 'own' && S.b ? S.b.venue.pick : id; };
-  const fresh = (x) => { const id = whoIs(x); return Object.entries(S.talks || {}).some(([key, v]) => whoIs({ key }) === id && (EV.typingTo(key) || (v.msgs || []).some((m) => m.w === 'them' && Date.now() - m.ts < 9e5))); };
+  const fresh = (x) => { const id = whoIs(x), his = (key) => whoIs({ key }) === id; return EV.typers().some(his) || Object.entries(S.talks || {}).some(([key, v]) => his(key) && (v.msgs || []).some((m) => m.w === 'them' && Date.now() - m.ts < 9e5)); };
   EV.live = (x) => { const h = hour(), on = (h >= FROM && h < TO) || fresh(x) || (seed(`${whoIs(x)}n`) >>> 9) % 5 < 2; return { on, t: on ? 'В сети' : `На связи с ${FROM}:00 до ${TO}:00` }; };
   /* в сети — зелёная точка, иначе часы: строка не сливается с той, что над ней */
   EV.liveIn = (l) => `${l.on ? '' : icon('i-clock', 16)}<span>${ty(l.t)}</span>`;
