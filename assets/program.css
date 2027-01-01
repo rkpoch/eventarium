@@ -1,0 +1,124 @@
+/* программы ещё нет: поручить её или составить самим. Две одинаковые панели, кнопки на одной линии */
+.prw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.375rem; }
+.prw__c { display: flex; flex-direction: column; padding: 1rem 1rem 1.75rem; border-radius: 1.75rem; background: var(--soft); }
+.prw__p, .prw__l { flex: none; height: 15rem; border-radius: 1.25rem; overflow: hidden; }
+.prw__p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.prw__p.is-face img { object-position: 50% 14%; }
+/* снятые крупно: иначе подбородок уходит за край */
+.prw__p.is-face img:is([src*="rudenko"], [src*="nosova"], [src*="gromov"]) { object-position: 50% 40%; }
+/* начало программы на белом листе: дальше строки растворяются в нём */
+.prw__l { padding: 1.375rem 1.5rem 0; background: #fff; }
+.prw__l li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1rem; padding: .5rem 0; font-size: 1.0625rem; line-height: 1.4; letter-spacing: -.012em; }
+.prw__l b { font-weight: 500; }
+.prw__l span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.prw__l li:nth-child(3) { opacity: .62; }
+.prw__l li:nth-child(4) { opacity: .3; }
+.prw__l li:nth-child(5) { opacity: .1; }
+.prw__n { margin: 1.5rem .75rem 0; font-size: 2rem; line-height: 1.12; font-weight: 500; letter-spacing: -.034em; }
+.prw__s { margin: .875rem .75rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.prw__s b { display: block; font-weight: 500; color: var(--ink); }
+.prw__c .btn { align-self: flex-start; margin: auto .75rem 0; }
+/* планшет: «составит координатор» остаётся одной строкой, этапы не обрываются многоточием */
+@media (max-width: 900px) {
+  .prw__n { font-size: 3.4vw; }
+  .prw__l li { font-size: 1rem; line-height: 1.5; }
+}
+/* программа дня: этапы по порядку, рядом тот, кто её составил, и ответ пары */
+.prg { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 2rem; align-items: start; margin-top: 1.875rem; }
+.prg--o { display: block; }
+.prg__m { min-width: 0; }
+.prg__h { font-size: 2.5rem; line-height: 1.12; font-weight: 500; letter-spacing: -.038em; }
+.prg__s { margin-top: .5rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.prg__a { margin-top: 1.25rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+.prg__a b { display: block; font-weight: 500; color: var(--ink); }
+.prg__l { margin-top: 1.5rem; }
+.prg__i { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 2.75rem; column-gap: 1.5rem; align-items: start; padding: .8125rem 0; }
+.prg__t b, .prg__b h3 { display: block; font-size: 1.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; }
+.prg__t small { display: block; margin-top: .25rem; font-size: .9375rem; line-height: 1.4; color: var(--ink-3); }
+.prg__b h3 small { margin-left: .625rem; font-size: .9375rem; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.prg__w { margin-top: .25rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.prg__w span { display: inline-block; }
+.prg__n { margin-top: .25rem; font-size: 1rem; line-height: 1.5; }
+.prg__e { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: -.5625rem; border-radius: 50%; color: var(--ink-3); transition: opacity .2s, background .2s, color .2s; }
+@media (hover: hover) {
+  .prg__e { opacity: 0; }
+  .prg__i:hover .prg__e, .prg__e:focus-visible { opacity: 1; }
+  .prg__e:hover { background: var(--soft); color: var(--ink); }
+}
+/* свою программу правят: открывает этап вся строка, поэтому карандаш виден сразу */
+.prg--m .prg__i { position: relative; }
+.prg--m .prg__e { opacity: 1; }
+.prg--m .prg__e::after { content: ''; position: absolute; inset: 0; }
+@media (hover: hover) { .prg--m .prg__i:hover .prg__e { background: var(--soft); color: var(--ink); } }
+.prg__c { position: sticky; top: calc(var(--ch) + 1.5rem); padding: 1.5rem; border-radius: 1.75rem; background: var(--soft); }
+.prg__o { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1rem; width: 100%; text-align: left; }
+.prg__o > :first-child { grid-row: 1 / 3; }
+.prg__o > b { align-self: end; font-size: 1.0625rem; line-height: 1.35; font-weight: 500; letter-spacing: -.012em; }
+.prg__o > small { font-size: .9375rem; line-height: 1.4; color: var(--ink-3); }
+.prg__v { font-size: 1.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; }
+.prg__v + .prg__q { margin-top: .375rem; }
+.prg__q { grid-column: 1 / -1; margin-top: 1.125rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); text-wrap: balance; }
+.prg__q b { display: block; font-weight: 500; color: var(--ink); }
+.prg__ok { grid-column: 1 / -1; display: flex; align-items: center; gap: .625rem; margin-top: 1.125rem; font-size: 1.0625rem; line-height: 1.4; }
+.prg__ok svg { flex: none; margin-left: -.25rem; }
+.prg__ok b { font-weight: 500; }
+.prg__c .btn { margin-top: 1.375rem; }
+.prg__c .btn + .btn { margin-top: .5rem; }
+/* выбор этапа в окне правки выглядит полем */
+.prg__p { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; text-align: left; }
+.prg__p svg { flex: none; color: var(--ink-3); }
+.prg__x { display: block; }
+.prg__x .inp { display: block; width: 100%; }
+/* список этапов по ширине поля */
+.prg__u { width: 26rem; }
+/* окно этапа: корзина рядом с крестиком, начало и окончание в одну строку, время выбирают из списка с прокруткой */
+.mdl .prg__d { right: 3.75rem; }
+.prg__f .mdl__t { padding-right: 5.75rem; }
+.prg__r { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.125rem; }
+.prg__r .fld + .fld { margin-top: 0; }
+.prg__no { margin-top: .625rem; font-size: .9375rem; line-height: 1.4; }
+.prg__no:empty { display: none; }
+.prg__r ~ .fld { margin-top: 1.125rem; }
+.prg__k { min-width: 0; width: 12.625rem; max-height: 18.5rem; overflow-y: auto; }
+/* «Согласовать» здесь стоит внизу экрана */
+@media (max-width: 1099px) {
+  .prg__y { display: none; }
+  .prg__c .prg__y + .btn { margin-top: 1.375rem; }
+}
+/* узкий экран: слова организатора, этапы и правка идут друг под другом */
+@media (max-width: 760px) {
+  .prg { display: flex; flex-direction: column; margin-top: 1.125rem; }
+  .prg--o { display: block; }
+  .prg:not(.prg--o) .prg__m, .prg__c { display: contents; }
+  .prg__h { font-size: 1.875rem; }
+  .prg__o { order: 1; grid-template-columns: 3rem minmax(0, 1fr); column-gap: .875rem; margin-top: 1.125rem; padding: 1rem; border-radius: 1.5rem; background: var(--soft); }
+  .prg__o > :first-child { grid-row: 1 / 4; }
+  .prg__o > small { display: none; }
+  .prg__q, .prg__ok { grid-column: 2; margin-top: .125rem; }
+  .prg__ok { gap: .375rem; font-size: 1rem; }
+  .prg__l { order: 2; margin-top: .875rem; }
+  .prg__i { grid-template-columns: 3.875rem minmax(0, 1fr) 2.75rem; column-gap: .875rem; }
+  .prg__t b, .prg__b h3 { font-size: 1.125rem; }
+  /* пометка своей строкой: рядом с длинным названием она рвала его надвое */
+  .prg__b h3 small { display: block; margin: .125rem 0 0; }
+  .prg__c .btn { order: 3; margin-top: 1.125rem; background: var(--soft); }
+  .prg__u { width: calc(100vw - 2.5rem); }
+  /* своя программа: чья она, понятно и без карточки */
+  .prg__v { display: none; }
+  .prg__c > .prg__q { order: 3; margin-top: 1.125rem; }
+  .prg__c > .prg__q ~ .btn { margin-top: .75rem; }
+  .mdl .prg__d { right: 3.375rem; }
+  .prg__k { width: calc(50vw - 1.625rem); }
+  /* оба пути целиком на первом экране: лицо стоит у имени, от программы остаются три строки */
+  .prw { container-type: inline-size; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: .75rem; margin-top: .875rem; }
+  .prw__c { display: grid; grid-template: auto 1fr auto / 4rem minmax(0, 1fr); column-gap: .875rem; align-items: center; padding: 1.25rem; border-radius: 1.5rem; }
+  .prw__n { grid-area: 1 / 1 / 2 / -1; margin: 0; font-size: min(1.875rem, calc((100cqi - 2.5rem) * .0968)); }
+  .prw__p { grid-area: 2 / 1; width: 4rem; height: 4rem; border-radius: 50%; }
+  .prw__s { grid-area: 2 / 2; margin: .875rem 0; font-size: .9375rem; line-height: 1.45; }
+  .prw__l { grid-area: 2 / 1 / 3 / -1; height: auto; margin: .875rem 0; padding: .5rem .875rem; border-radius: 1rem; }
+  .prw__l ~ .prw__s, .prw__l li:nth-child(n + 4) { display: none; }
+  .prw__l li { column-gap: .75rem; padding: .25rem 0; font-size: 1rem; }
+  .prw__l li:nth-child(2) { opacity: .6; }
+  .prw__l li:nth-child(3) { opacity: .25; }
+  .prw__c .btn { grid-area: 3 / 1 / 4 / -1; align-self: auto; width: 100%; margin: 0; }
+}

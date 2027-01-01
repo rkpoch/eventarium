@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ивентариум</title><script>
+(function () {
+  var back = /\/back\/?$/.test(location.pathname), own = /^eventarium\./, kept = /^prev\.eventarium\./, all = Object.keys(localStorage);
+  var has = function (r) { return all.some(function (x) { return r.test(x); }); };
+  if (back && !has(kept)) return location.replace('../');
+  if (!back && has(own)) all.forEach(function (x) { if (kept.test(x)) localStorage.removeItem(x); });
+  all.forEach(function (k) { if (own.test(k)) { if (!back) localStorage.setItem('prev.' + k, localStorage.getItem(k)); localStorage.removeItem(k); } });
+  if (back) all.forEach(function (k) { if (kept.test(k)) { localStorage.setItem(k.slice(5), localStorage.getItem(k)); localStorage.removeItem(k); } });
+  location.replace('../');
+})();
+</script></head><body></body></html>

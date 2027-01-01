@@ -1,0 +1,38 @@
+/* статус подрядчика */
+/* строка и значок стоят по буквам: сосед в том же ряду на одной линии, середина значка на середине заглавных (.35em) */
+.live { display: inline-flex; align-items: baseline; gap: .375rem; color: var(--ink-3); white-space: nowrap; }
+.live svg, .mc__t svg { position: relative; top: calc(.5rem - .35em); flex: none; margin-top: -.25rem; }
+.live.is-on { gap: .5rem; color: var(--ink); }
+.live.is-on::before { content: ""; position: relative; top: calc(.28125rem - .35em); flex: none; width: .5625rem; height: .5625rem; border-radius: 50%; background: #22A565; }
+
+/* фото, которые листаются наведением; внизу видно, какое сейчас и сколько всего */
+.film { position: relative; overflow: hidden; background: var(--soft-2); cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.film__s { display: flex; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.film__s::-webkit-scrollbar { display: none; }
+.film__s img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; scroll-snap-stop: always; -webkit-user-drag: none; }
+.film__s .is-p { object-position: 50% 14%; }
+.film__i { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: .3125rem; padding: 4.5rem 1rem .875rem; background: linear-gradient(transparent, rgba(17, 17, 22, .07) 35%, rgba(17, 17, 22, .24) 70%, rgba(17, 17, 22, .5)); pointer-events: none; }
+.film__i i { flex: 1; height: .1875rem; border-radius: .125rem; background: rgba(255, 255, 255, .46); transition: background .15s; }
+.film__i .is-on { background: #fff; }
+@media (hover: hover) { .film__s { overflow: hidden; scroll-snap-type: none; } }
+/* на ноутбуке ширина фото дробная: округляем, иначе с каждым кадром набегает доля точки и сбоку видна полоска соседнего */
+@media (min-width: 1100px) and (max-width: 1469.98px) and (hover: hover) and (pointer: fine) { .film__s { width: round(up, 100%, 1px); } }
+
+/* ряд тянется мышью */
+@media (hover: hover) { [data-drag] { cursor: grab; } }
+[data-drag] img, .rw__s img { -webkit-user-drag: none; }
+.is-drag, .is-drag * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+.is-drag { scroll-snap-type: none !important; scroll-behavior: auto; }
+.is-drag > * { pointer-events: none; }
+
+/* край ряда уходит в прозрачность */
+@property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent); transition: --fl .3s, --fr .3s; }
+.fade-r.has-l { --fl: 4.5rem; }
+.fade-r.has-r { --fr: 7.5rem; }
+@media (max-width: 760px) { .fade-r.has-l { --fl: 1.25rem; } .fade-r.has-r { --fr: 2.75rem; } }
+
+/* с Брификом уже познакомились: больше не машет */
+.bf-met .bf__hand { display: none; }
+.bf-met .bf--hi { animation: none; }

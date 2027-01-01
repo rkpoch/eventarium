@@ -1,0 +1,329 @@
+/* ---------------- страница одного варианта ---------------- */
+/* Брифика здесь нет: рядом сам подрядчик */
+.is-item .fab, .is-item .chat { display: none !important; }
+.it { display: grid; grid-template-columns: minmax(0, 1fr); }
+.it__h { position: relative; display: flex; align-items: center; gap: 1.75rem; min-height: 3rem; }
+.it h1 { min-width: 0; margin-right: auto; font-size: 2.125rem; line-height: 1.15; font-weight: 500; letter-spacing: -.032em; text-wrap: balance; }
+/* справа от названия то, по чему решают: цена, закладка, после контакта «Выбрать» */
+.it__b { flex: none; display: flex; align-items: center; gap: 1.5rem; }
+.it__p { flex: none; display: grid; justify-items: end; text-align: right; }
+.it__p b { font-size: 1.625rem; line-height: 1.15; font-weight: 500; letter-spacing: -.034em; white-space: nowrap; }
+.it__p small { max-width: 18.75rem; font-size: .9375rem; line-height: 1.35; color: var(--ink-2); text-wrap: balance; }
+.it__a:empty { display: none; }
+.it__a { flex: none; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.it__a .btn { padding: 0 1.375rem; }
+.it__a.is-in .btn--dark { animation: it-in .45s var(--ease) both; }
+@keyframes it-in { from { opacity: 0; transform: scale(.92); } }
+.sc--near:empty { display: none; }
+.sc--near.is-in { animation: sc-in .45s var(--ease) both; }
+@keyframes sc-in { from { opacity: 0; } }
+.it__on { display: inline-flex; align-items: center; gap: .5rem; height: 3rem; padding: 0 .75rem 0 .5rem; font-size: 1rem; font-weight: 500; }
+.it__hrt { width: 3rem; height: 3rem; background: var(--soft-2); }
+@media (hover: hover) { .it__hrt:hover { background: var(--soft-3); } }
+.it__s { display: flex; flex-wrap: wrap; gap: 0 1.125rem; margin-top: .625rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+/* адрес, оценка и «Все фото» держатся вместе */
+.it__m { display: flex; align-items: baseline; gap: 1.125rem; min-width: 0; }
+.it__s .lnk { flex: none; min-height: 0; font-size: inherit; }
+.it__s.is-full .it__m > .lnk { display: none; }
+/* свободен ли он в ваш день или почему его не взять: справа, под ценой и «Выбрать», на одной высоте с адресом и оценкой. Свободен — вся строка зелёная */
+.it__f { position: absolute; top: calc(100% + .625rem); right: 0; font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.it__f:empty { display: none; }
+.it__f .dt { line-height: inherit; }
+.it__f .dt svg { margin-top: .125rem; }
+.it__f .spin { margin-right: .5rem; }
+.it__f.is-tight .it__fl, .it__f:not(.is-tight) .it__fs { display: none; }
+/* фото: одно большое и до трёх рядом, остальные открываются на весь экран */
+.itg { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: .5rem; aspect-ratio: 16 / 9; margin-top: 1.125rem; border-radius: 1.75rem; overflow: hidden; }
+.itg button { display: block; min-width: 0; min-height: 0; overflow: hidden; border-radius: 0; background: var(--soft-2); cursor: zoom-in; }
+.itg button:first-child { grid-row: 1 / -1; }
+.itg button:nth-child(n + 5) { display: none; }
+.itg img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+.itg .is-p img { object-position: 50% 14%; }
+@media (hover: hover) { .itg button:hover img { opacity: .9; } }
+:root:not(.by-mouse) .itg button:focus-visible { outline-offset: -.25rem; border-radius: 1.5rem; }
+.itg--4 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.itg--2 { grid-template-columns: 1.6fr 1fr; grid-template-rows: minmax(0, 1fr); }
+.itg--1 { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+/* первым стоит портрет: ему высокая узкая часть */
+.itg--p { grid-template-columns: 1fr 1.25fr; }
+/* один портрет не растягиваем во всю ширину: рядом с ним крупно, как человек работает */
+.it__v { display: grid; grid-template-columns: 9fr 11fr; align-items: center; gap: 2.5rem; margin-top: 1.125rem; }
+.it__v .itg { grid-template-columns: minmax(0, 1fr); aspect-ratio: 4 / 5; margin: 0; }
+.it__v .ld { font-size: 1.75rem; line-height: 1.28; font-weight: 500; letter-spacing: -.028em; text-wrap: balance; }
+/* сайт и «ВКонтакте»: под рассказом о человеке, у агентства в строке с оценкой */
+.lks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: 1.125rem; line-height: 1.5; }
+.lks .lnk { position: relative; min-height: 0; font-size: inherit; gap: .1875rem; }
+.lks .lnk svg { margin-top: .125rem; color: var(--ink-2); transition: transform .2s var(--ease, ease); }
+@media (hover: hover) { .lks .lnk:hover svg { transform: translate(.125rem, -.125rem); color: inherit; } }
+.lks .lnk::after { content: ''; position: absolute; inset: -.6875rem -.75rem; }
+.ld + .lks { margin-top: .875rem; }
+.it__v .ld + .lks { margin-top: 1.375rem; }
+.agt__f { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+/* ---------- человек: лицо, на его краю точка «в сети», рядом имя и должность ---------- */
+.mc__w { display: flex; align-items: center; gap: .875rem; min-height: 3.25rem; }
+.mc__a { position: relative; flex: none; }
+.mc__a .av { width: 3.25rem; height: 3.25rem; }
+.mc__a i { position: absolute; right: -.125rem; bottom: -.125rem; display: none; width: 1.0625rem; height: 1.0625rem; border: .1875rem solid #fff; border-radius: 50%; background: #22A565; }
+.is-live .mc__a i { display: block; }
+.mc__n { flex: 1; min-width: 0; font-size: .9375rem; line-height: 1.35; }
+.mc__n b { display: block; font-size: 1.0625rem; line-height: 1.3; font-weight: 500; letter-spacing: -.012em; }
+.mc__n small { display: block; font-size: inherit; color: var(--ink-2); }
+.mc__n .mc__t { display: flex; align-items: baseline; gap: .375rem; margin-top: .125rem; }
+.is-live .mc__t { display: none; }
+.mc__n .mc__l { margin-top: .125rem; }
+/* ---------- мини-переписка: на странице и окном ---------- */
+.mc { --c: #fff; }
+.mdl .mc { --c: var(--soft); }
+.mc .av { background-color: var(--c); }
+/* открыть переписку целиком: пока не писали, открывать нечего */
+.mc__o { position: relative; display: none; margin-right: -.5rem; }
+.is-on .mc__o { display: grid; }
+.mc__o::after { content: attr(aria-label); position: absolute; z-index: 2; bottom: calc(100% + .375rem); right: 0; padding: .4375rem .75rem .5rem; border-radius: .75rem; background: var(--ink); color: #fff; font-size: .875rem; line-height: 1.35; white-space: nowrap; opacity: 0; transform: translateY(.25rem); transition: opacity .16s, transform .16s; pointer-events: none; }
+.mdl .mc__o { display: none; }
+.mc__o:focus-visible::after { opacity: 1; transform: none; }
+@media (hover: hover) { .mc__o:hover { background: var(--c); } .mc__o:hover::after { opacity: 1; transform: none; } }
+.mc__f { display: flex; flex-direction: column-reverse; max-height: min(46vh, 26.25rem); margin-top: 1rem; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: none; }
+.mc__f::-webkit-scrollbar { display: none; }
+.mc__f.has-t { -webkit-mask-image: linear-gradient(transparent .25rem, #000 2.5rem); mask-image: linear-gradient(transparent .25rem, #000 2.5rem); }
+.mc__f > div { flex: none; display: flex; flex-direction: column; }
+.mc .tm { max-width: 88%; margin-top: .625rem; }
+.mc .tm:first-child { margin-top: 0; }
+.mc .tm--n + .tm { margin-top: .25rem; }
+.mc .tm p { padding: .5625rem .875rem .625rem; border-radius: 1.125rem; background: var(--c); font-size: .9375rem; line-height: 1.45; text-wrap: pretty; }
+.mc .tm--me p { background: var(--ink); }
+.mc .tm--them:not(.tm--n) p { border-bottom-left-radius: .375rem; }
+.mc .tm--me:not(.tm--n) p { border-bottom-right-radius: .375rem; }
+.mc .tm--dots p { height: 2.5rem; }
+.mc .mph img { width: 6.5rem; height: 6.5rem; border-radius: 1rem; }
+.mc .tin { margin-top: 1rem; background: var(--c); }
+/* с чего начать: подсказки над полем, у правого края, как свои сообщения */
+.mc__q { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+.mc__q:empty { display: none; }
+.mc__q button { min-height: 2.75rem; padding: .5rem 1rem .5625rem; border-radius: 1.375rem; background: var(--c); font-size: .9375rem; line-height: 1.35; text-align: center; transition: transform .25s var(--ease), box-shadow .25s; }
+@media (hover: hover) { .mc__q button:hover { transform: translateY(-.125rem); box-shadow: 0 .625rem 1.25rem -.75rem rgba(48, 34, 74, .36); } }
+.mc__q:not(:empty) + .tin { margin-top: .75rem; }
+.is-off > .tin, .is-off > .mc__q { display: none; }
+/* звонок: спокойной строкой за пределами переписки */
+.mc__c { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; margin-top: .5rem; padding: 0 1.5rem 0 1.25rem; border-radius: 1.75rem; background: var(--soft); font-size: 1rem; line-height: 1.3; transition: background .2s; }
+.mc__c b { font-weight: 500; }
+.mc__c .num { margin-left: auto; white-space: nowrap; }
+@media (hover: hover) { .mc__c:hover { background: var(--soft-2); } }
+/* окно «Узнать доступность»: человек, переписка, поле. Когда места мало, ужимается только переписка */
+.mdl--mc { display: flex; flex-direction: column; max-height: calc(100vh - 3rem); max-height: calc(100dvh - 3rem); padding: 1.5rem; overflow: hidden; }
+.mdl--mc > .mc { display: flex; flex-direction: column; min-height: 0; }
+.mdl--mc > .mc > * { flex: none; }
+/* место под ответ есть сразу: пока он печатается и приходит, окно не растёт */
+.mdl--mc > .mc > .mc__f { flex: 0 1 auto; min-height: min(9.75rem, 24vh); }
+.mdl--mc .mc__f > div { margin-bottom: auto; }
+.mdl--mc .mc__w { padding-right: 2.75rem; }
+.mdl--mc .mc__c { margin-top: 1rem; }
+/* ---------- разделы ---------- */
+.it__l { margin-top: 2.5rem; min-width: 0; text-wrap: pretty; }
+.it__l .sc + .sc { margin-top: 3rem; }
+.it__l .sc h2 { font-size: 1.5rem; letter-spacing: -.026em; margin-bottom: 1.125rem; }
+.it__l .ld { font-size: 1.125rem; }
+/* что входит в цену, длинной строкой: переносится, на сумму справа не заходит */
+.it__l .dl--p dt small { white-space: normal; text-wrap: pretty; }
+/* условия: у каждого своя иконка */
+.cn { display: grid; grid-template-columns: 1fr 1fr; gap: 1.625rem 2.25rem; }
+.cn > div { position: relative; min-width: 0; padding-left: 2.5rem; font-size: 1rem; line-height: 1.45; }
+.cn svg { position: absolute; left: 0; top: 0; }
+.cn dt { font-weight: 500; }
+.cn dd { margin-top: .125rem; color: var(--ink-2); }
+/* сюда ведёт «Подробнее» с карточки «Кейтеринг от площадки» */
+.sc--food { scroll-margin-top: calc(var(--ch) + 1.5rem); }
+/* ---------- отзывы ---------- */
+.st5 { position: relative; display: inline-block; flex: none; line-height: 0; white-space: nowrap; color: var(--soft-3); }
+.st5 > b { position: absolute; left: 0; top: 0; overflow: hidden; color: var(--ink); }
+.st5 > i { font-style: normal; }
+/* звезда в иконке занимает две трети клетки: поля поджаты, между звёздами остаётся 3 px */
+.st5 svg { display: inline-block; margin: 0 -.125rem; }
+.it__l .sc .rvs__h h2 { margin-bottom: 0; }
+.rvs__h p, .rva__h p { display: flex; align-items: center; gap: .625rem; margin-top: .375rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.rvs__h p > b, .rva__h p > b { font-size: 1.25rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
+/* один под другим: слева кто и когда, посередине оценка и текст, снимки ровным столбиком у края. Все отзывы открываются под последним */
+.rvs { display: grid; gap: 2.75rem; margin-top: 2.25rem; }
+.rvs__m { margin-top: 2.75rem; }
+.it__l .sc--rv + .sc { margin-top: 4.5rem; }
+.rv { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 0 2.5rem; align-items: start; min-width: 0; margin: 0; }
+.rv figcaption { display: flex; align-items: center; gap: .75rem; min-width: 0; }
+.rv figcaption .av { width: 2.75rem; height: 2.75rem; }
+.rv figcaption > span:last-child { min-width: 0; }
+.rv figcaption b { display: block; font-size: 1rem; line-height: 1.3; font-weight: 500; letter-spacing: -.01em; }
+.rv figcaption small { display: block; margin-top: 1px; font-size: .9375rem; line-height: 1.35; color: var(--ink-3); }
+.rv > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 0 2rem; justify-items: start; min-width: 0; }
+.rv blockquote { grid-column: 1; max-width: 40rem; margin: .375rem 0 0; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+.rv__p { display: block; grid-area: 1 / 2 / span 2; width: 9rem; aspect-ratio: 3 / 2; border-radius: 1rem; overflow: hidden; background: var(--soft-2); cursor: zoom-in; }
+.rv__p img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+@media (hover: hover) { .rv__p:hover img { opacity: .9; } }
+/* все отзывы окном: заголовок и фильтры стоят, список под ними листается и у краёв уходит в прозрачность */
+@property --ft { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fb { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.mdl.mdl--rv { display: flex; flex-direction: column; width: min(59rem, 100%); max-height: min(47.5rem, 100vh - 3rem); max-height: min(47.5rem, 100dvh - 3rem); padding-bottom: 0; overflow: hidden; }
+.rva__h { flex: none; padding-right: 3rem; }
+.rva__h h2 { font-size: 1.625rem; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }
+.rva__f { flex: none; display: flex; gap: .5rem; margin: 1.25rem -2rem 0; padding: 0 2rem; overflow-x: auto; scrollbar-width: none; }
+.rva__f::-webkit-scrollbar { display: none; }
+.rva__f .chip { flex: none; white-space: nowrap; background: var(--soft); }
+.rva__f .chip i { margin-left: .1875rem; font-style: normal; color: var(--ink-3); }
+@media (hover: hover) { .rva__f .chip:hover { background: var(--soft-2); color: var(--ink); } }
+.rva__f .chip[aria-pressed=true] { background: var(--ink); color: #fff; }
+.rva__f .chip[aria-pressed=true] i { color: inherit; opacity: .7; }
+.rva { flex: 1; min-height: 0; margin: .5rem -2rem 0; padding: 1.5rem 2rem 3rem; overflow-y: auto; overscroll-behavior: contain; -webkit-mask-image: linear-gradient(transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); mask-image: linear-gradient(transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); transition: --ft .3s, --fb .3s; }
+.rva.has-t { --ft: 3.5rem; }
+.rva.has-b { --fb: 5.5rem; }
+.rva .rv + .rv, .rv + .rva__n { margin-top: 2.75rem; }
+.rva__n { margin: 0; color: var(--ink-2); }
+/* с фото вернулись в то же окно: оно уже стояло */
+.mdl-wrap:has(.is-still), .mdl.is-still { animation: none; }
+/* ---------- другие варианты ---------- */
+.rw--o { margin-top: 4.5rem; }
+.rw--o .rw__h h2 { font-size: 1.5rem; }
+.rw--o .rw__s { --w: 16.5rem; margin-right: 0; padding-right: 0; grid-template-rows: auto auto 1fr auto; }
+/* край уходит в прозрачность, поэтому текст у крайних карточек остаётся */
+.rw--o .rw__s > .is-cut > :not(.cd__ph):not(.mr__p), .rw--o .rw__s > .is-cut .rd { opacity: 1; }
+/* в рядах с людьми кадр выше, чтобы не срезать головы */
+.rw--o:not([data-k="venue"]):not([data-k="catering"]):not([data-k="decor"]) .cd__ph { aspect-ratio: 10 / 9; }
+.rw--o:not([data-k="venue"]):not([data-k="catering"]):not([data-k="decor"]) .cd__ph img:not(.is-p) { object-position: 50% 26%; }
+.cd--m { grid-row: span 4; text-align: left; }
+.cd--m > b { margin-top: .875rem; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
+.cd--m .fx { margin-top: .625rem; }
+.cd__q { margin-top: 1rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.cd__q > b { font-weight: 500; color: var(--ink); }
+.cd__q > .is-l { display: block; }
+/* ---------- нижняя полоса: написать и позвонить ---------- */
+.mb__i { display: flex; justify-content: center; gap: .5rem; padding: .625rem var(--pad) calc(.625rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+.mb > .mb__i { max-width: none; }
+.mb__i .btn { flex: 1; max-width: 30rem; }
+.mb__c { width: 3rem; height: 3rem; background: var(--soft-2); }
+/* ---------- кнопки на странице отправки и в окне замены ---------- */
+.buy__b { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.buy__b > :only-child { grid-column: 1 / -1; }
+.buy__b .ds { padding-left: 0; }
+.mdl--one .rows { margin-top: 1.125rem; }
+.mdl--one .mdl__f { margin-top: 1.125rem; }
+
+@media (min-width: 1100px) {
+  /* страница во всю ширину, левый край по логотипу; карточка справа едет вместе с экраном */
+  .cab .pg.pg--ag, .cab .pg.pg--i { max-width: none !important; }
+  .pg--ag .itm, .pg--i .itm { grid-template-columns: minmax(0, 1fr) var(--chat); column-gap: var(--gap); }
+  .it { grid-template-columns: minmax(0, 1fr) var(--chat); column-gap: var(--gap); }
+  .it__h { grid-column: 1 / -1; }
+  .it__s, .itg, .it__v, .it__l { grid-column: 1; }
+  .it__c { grid-column: 2; grid-row: 3 / span 2; position: sticky; top: calc(var(--ch) + 1rem); align-self: start; margin-top: 1.125rem; }
+  /* фото и переписка одной высоты, нижние края на одной линии. Поле видно сразу, при прокрутке карточка со звонком помещается в экран целиком */
+  .it { --h: clamp(min(26.25rem, 100vh - 10.75rem), 100vh - 18.5rem, 35rem); }
+  .itg, .it__v .itg { height: var(--h); aspect-ratio: auto; }
+  .it__v { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .it__c .mc { display: flex; flex-direction: column; height: var(--h); padding: 1.25rem; border-radius: 1.75rem; background: var(--soft); }
+  .it__c .mc > * { flex: none; }
+  .it__c .mc > .mc__f { flex: 0 1 auto; min-height: 0; max-height: none; margin-top: .75rem; }
+  .it__c .mc.is-me > .mc__f { flex: 1; }
+  .it__c .mc .tm p { padding: .6875rem 1rem .75rem; border-radius: 1.25rem; font-size: 1rem; }
+  .it__c .mc .tm--them:not(.tm--n) p { border-bottom-left-radius: .375rem; }
+  .it__c .mc .tm--me:not(.tm--n) p { border-bottom-right-radius: .375rem; }
+  .it__c .mc .tm--dots p { height: 2.875rem; }
+  .it__c .mc__a .av { width: 3.5rem; height: 3.5rem; }
+  .it__c .mc__a i { border-color: var(--soft); }
+  .it__c .mc__n { font-size: 1rem; }
+  .it__c .mc__n b { font-size: 1.125rem; letter-spacing: -.016em; }
+  /* пока не писали, человек стоит крупно посередине; с первым сообщением уходит наверх. Осталось мало места (в поле длинный текст) — сразу строкой */
+  .it__c .mc:not(.is-me) > .mc__h { position: relative; flex: 1; min-height: 3.5rem; container: who / size; }
+  @container who (min-height: 10.75rem) {
+    .it__c .mc__w { height: 100%; flex-direction: column; justify-content: center; gap: .875rem; text-align: center; }
+    .it__c .mc__o { position: absolute; top: .375rem; right: 0; }
+    .it__c .mc__a .av { width: clamp(5rem, 100cqh - 6.25rem, 7rem); height: clamp(5rem, 100cqh - 6.25rem, 7rem); }
+    .it__c .mc__a i { right: .1875rem; bottom: .1875rem; width: 1.4375rem; height: 1.4375rem; border-width: .25rem; }
+    .it__c .mc__n { flex: none; }
+    .it__c .mc__n b { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.022em; }
+  }
+  /* цена и кнопки стоят ровно над перепиской */
+  .it__b { justify-content: space-between; width: var(--chat); gap: 1rem; }
+  /* вторая строка подписи под ценой высоту не меняет: появилась «Выбрать», и страница под названием не сдвигается */
+  .it__b > .it__p { flex: 0 1 auto; min-width: 0; margin: -.625rem 0; justify-items: start; text-align: left; }
+  .it__h { gap: var(--gap); min-height: 3.125rem; }
+  .it__f { right: auto; left: calc(100% - var(--chat)); }
+  /* концепцию никто не ведёт, писать некому: фото во всю ширину */
+  .it--1 { grid-template-columns: minmax(0, 1fr); }
+  .it--1 .itg { height: auto; aspect-ratio: 5 / 2; }
+  .it--1 .it__b { width: auto; }
+  /* переписка здесь крупнее, чем чат на других страницах */
+  .pg--i:not(.pg--ag) { --chat: 22.5rem; }
+}
+@media (min-width: 1241px), (min-width: 1100px) and (hover: hover) and (pointer: fine) { .pg--i:not(.pg--ag) { --chat: 26.25rem; } }
+@media (min-width: 1361px), (min-width: 1170.46px) and (hover: hover) and (pointer: fine) { .pg--i:not(.pg--ag) { --chat: 28.5rem; --gap: 3rem; } }
+@media (max-width: 1099px) {
+  .chat__top { padding-left: 1.5rem; }
+  /* место под цену и «Выбрать» у названия отнято сразу: кнопка появилась, а название не перенеслось */
+  .it__h > h1 { max-width: calc(100% - 26.5rem); }
+  /* главное действие уже в нижней панели */
+  .itm--s .buy__b, .buy [data-act="agAsk"] { display: none; }
+  .it__c { display: none; }
+  .is-item .mb { padding: 0; }
+  .is-item .mb::before { display: none; }
+  /* уведомление ложится на нижнюю полосу, а не на кнопки, которые только что нажали */
+  .cab.is-item ~ .toasts { bottom: calc(.625rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) {
+  .cab.is-item ~ .toasts { left: .625rem; right: .625rem; }
+  .cab.is-item ~ .toasts .toast { width: 100%; justify-content: space-between; }
+  /* название на той же высоте, что в «Смотреть все»: там оно посередине строки в 48 */
+  .it { display: flex; flex-direction: column; margin-top: .5rem; }
+  .it h1 { max-width: none; font-size: 1.75rem; }
+  .it__h { display: contents; }
+  .it__s { order: 1; row-gap: .125rem; }
+  .itg { order: 2; }
+  .it__p { order: 3; display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .5rem; margin-top: 1.25rem; text-align: left; }
+  .it__p small { max-width: none; }
+  /* цена и закладка одной строкой, под ними кнопка во всю ширину */
+  .it__b { order: 3; flex-wrap: wrap; gap: 0 1rem; margin-top: 1rem; }
+  .it__b .it__p { order: 0; flex: 1 0 calc(100% - 4rem); min-width: 0; margin: 0; }
+  .it__a { display: contents; }
+  .it__f { position: static; order: 1; flex: 1 0 100%; margin-top: .5rem; white-space: normal; }
+  .it__a .btn, .it__on { order: 1; margin-top: .875rem; }
+  .it__a .btn { flex: 1; min-width: 0; padding: 0 .875rem; }
+  .it__on { padding-left: 0; }
+  .it__l { order: 4; margin-top: 2rem; }
+  .it__m > .lnk { display: none; }
+  .it__s .ph__r { display: flex; margin: .125rem 0 0; }
+  .it__s .ph__r button { position: relative; }
+  .it__s .ph__r button::after { content: ''; position: absolute; inset: -.625rem -.75rem; }
+  /* окно внизу во всю ширину. Открыта клавиатура — стоит над ней, ужимается переписка */
+  .mdl--mc { max-height: calc(100vh - 2.5rem); max-height: calc(100dvh - 2.5rem); padding: 1.25rem 1rem calc(1rem + env(safe-area-inset-bottom)); }
+  .mdl-wrap.is-kb { bottom: auto; grid-template-rows: minmax(0, 1fr); }
+  .is-kb > .mdl--mc { max-height: calc(100% - .75rem); padding-bottom: .75rem; }
+  .is-kb > .mdl--mc > .mc > .mc__f { min-height: 0; }
+  /* фото листаются вбок, высота у всех одна */
+  .itg { display: flex; aspect-ratio: auto; margin: 1.125rem calc(-1 * var(--pad)) 0; padding: 0 var(--pad); border-radius: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--pad); scrollbar-width: none; }
+  .itg::-webkit-scrollbar { display: none; }
+  .itg button, .itg button:nth-child(n + 5) { display: block; flex: none; height: min(66vw, 21.25rem); aspect-ratio: 4 / 3; border-radius: 1.375rem; scroll-snap-align: start; }
+  .itg .is-p { aspect-ratio: 4 / 5; }
+  .itg--1 button { flex: 1; }
+  .it__v { display: contents; }
+  /* ниже фото «Выбрать» и «Скрыть»: на первом экране они видны целиком, над нижней плашкой */
+  .it__v .itg { aspect-ratio: 15 / 14; margin-top: 1.125rem; padding: 0; }
+  .it__v .itg button { flex: 1; height: auto; aspect-ratio: auto; }
+  .it__v > .itg + div { order: 4; margin-top: 2rem; }
+  .it__v .ld { font-size: 1.0625rem; line-height: 1.55; font-weight: 400; letter-spacing: 0; text-wrap: pretty; }
+  .lks { font-size: 1.0625rem; }
+  .it__v .ld + .lks { margin-top: .875rem; }
+  .it__l .sc + .sc { margin-top: 2.5rem; }
+  .it__l .sc h2 { font-size: 1.375rem; margin-bottom: 1rem; }
+  .it__l .ld { font-size: 1.0625rem; }
+  .cn { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .rvs { gap: 2.75rem; margin-top: 1.75rem; }
+  .it__l .sc--rv + .sc { margin-top: 3.5rem; }
+  /* снимок в углу рядом с именем и оценкой, текст под ними во всю ширину */
+  .rv { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 1rem; }
+  .rv > div { display: contents; }
+  .rv .st5 { grid-area: 2 / 1; justify-self: start; }
+  .rv blockquote { grid-column: 1 / -1; margin-top: -.25rem; }
+  .rv__p { grid-area: 1 / 2 / span 2; width: 7.125rem; }
+  .rvs__m { width: 100%; margin-top: 2.25rem; }
+  .mdl.mdl--rv { max-height: calc(100vh - 2.5rem); max-height: calc(100dvh - 2.5rem); }
+  .rva__h h2 { font-size: 1.5rem; }
+  .rva__f { margin: 1.125rem -1.25rem 0; padding: 0 1.25rem; }
+  .rva { margin: .25rem -1.25rem 0; padding: 1.25rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom)); }
+  .rw--o { margin-top: 3.25rem; }
+  .rw--o .rw__s { --w: min(15.5rem, 66vw); margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+}

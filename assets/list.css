@@ -1,0 +1,419 @@
+/* «Смотреть все»: крупные карточки, сравнение, условия, карта */
+.cab .pg.pg--l { max-width: none !important; }
+.lsp [hidden] { display: none; }
+/* ---------- верх: название и что показать; ниже условия и порядок ---------- */
+.lh { container: lh / inline-size; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-rows: minmax(3rem, auto); align-items: center; gap: 2.125rem 1.25rem; }
+.lh h1 { font-size: 2.5rem; line-height: 1.1; font-weight: 500; letter-spacing: -.038em; }
+.lh .rw__f { justify-self: start; }
+.lh__v { grid-column: 4; margin-left: .5rem; }
+.lh__v:empty, .lf:empty { display: none; }
+/* узкая колонка: рядом с названием остаётся вид, а «Закладки / Все» встаёт строкой ниже, первое слово ровно под названием */
+@media (min-width: 761px) { @container lh (max-width: 47.4375rem) { .lh .rw__f { grid-column: 1 / -1; grid-row: 2; margin: -.75rem 0 -.375rem calc(-1 * var(--tp, 1rem)); } .lh .lf { grid-row: 3; } } }
+/* в «Закладках» условий и порядка нет: «Убрано» встаёт в первую строку, и при смене вида шапка не меняет высоту */
+@container lh (min-width: 66.25rem) { .lh .lf--w { grid-column: 3; grid-row: 1; } }
+.lh__o { display: inline-flex; align-items: center; gap: .375rem; height: 2.75rem; font-size: 1rem; font-weight: 500; white-space: nowrap; transition: color .2s; }
+@media (hover: hover) { .lh__o:hover { color: var(--ink-3); } }
+.lf { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: flex-start; gap: 1.5rem; }
+/* условия переносятся слева, порядок всегда стоит в первой строке справа */
+@media (min-width: 761px) { .lf.fade-r { -webkit-mask-image: none; mask-image: none; } }
+.lf__l { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-width: 0; }
+.lf__r { display: flex; flex: none; align-items: center; gap: .5rem; margin-left: auto; }
+.lf__c { display: inline-flex; align-items: center; gap: .625rem; height: 2.75rem; padding: 0 .875rem 0 1.25rem; border-radius: 1.375rem; background: var(--ink); color: #fff; font-size: 1rem; white-space: nowrap; transition: background .2s; }
+.lf__c svg { flex: none; }
+@media (hover: hover) { .lf__c:hover { background: #2C2C35; } }
+.lf__m { display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; font-size: 1rem; font-weight: 500; white-space: nowrap; transition: color .2s; }
+.lf__c:has(+ .lf__m), .lf__m:has(+ .lf__u) { margin-right: .875rem; }
+/* рисунок стрелки сидит в своём квадрате низко: ставим его на середину строки */
+.lf__u svg { translate: 0 -.125rem; }
+@media (hover: hover) { .lf__m:hover { color: var(--ink-3); } }
+.lf__c:focus-visible, .lf__m:focus-visible, .lw button:focus-visible, .seg button:focus-visible, .slots button:focus-visible, .days button:focus-visible { border-radius: 1.375rem; }
+.lr { margin-top: 1.25rem; max-width: 45rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+@media (min-width: 1100px) { .cab.is-side:not(.is-fold) .lr--bf { display: none; } }
+.lsp .nil { margin-top: 3.5rem; }
+/* закладок ещё нет: три варианта веером */
+.nf { display: grid; justify-items: center; margin-top: 4rem; text-align: center; }
+.nf__f { --w: 13rem; position: relative; display: grid; justify-content: center; width: 100%; margin-bottom: 2.25rem; }
+.nf__f > span { grid-area: 1 / 1; position: relative; justify-self: center; align-self: center; width: var(--w); aspect-ratio: 4 / 5; border-radius: 1.75rem; }
+.nf__f img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.nf__t { z-index: 1; box-shadow: 0 0 0 .3125rem #fff, 0 1.75rem 3.5rem -1.25rem rgba(17, 17, 22, .34); animation: nfT .6s var(--ease) both; }
+.nf__f > .nf__s { --x: -68%; --r: -8deg; width: calc(var(--w) * .86); transform: translateX(var(--x)) rotate(var(--r)); animation: nfS .8s .1s var(--ease) backwards; }
+.nf__s + .nf__s { --x: 68%; --r: 8deg; }
+@keyframes nfT { from { opacity: 0; transform: translateY(1rem) scale(.96); } }
+@keyframes nfS { from { opacity: 0; transform: none; } }
+.nf .hrt { position: absolute; right: .625rem; top: .625rem; background: #fff; color: var(--ink); box-shadow: 0 .375rem 1.125rem -.25rem rgba(17, 17, 22, .3); }
+@media (hover: hover) { .nf .hrt:hover { background: var(--ink); color: #fff; } }
+.nf h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
+.nf p { max-width: 26.25rem; margin: .75rem 0 1.75rem; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .nf__f > span { animation: none !important; } }
+.nil__a { display: flex; flex-wrap: wrap; gap: .625rem; }
+/* ---------- карточка во всю ширину ---------- */
+.lst { display: grid; gap: 5.5rem; margin-top: 2.5rem; }
+.vc { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 3rem; scroll-margin-top: calc(var(--ch, 4.5rem) + 1.5rem); }
+.vc.is-new { animation: rise .5s var(--ease) both; }
+/* фото держит пропорцию --r, а если слов больше, тянется до их нижнего края */
+.vc__ph { --r: 62.5%; position: relative; display: grid; }
+.vc__ph::before { content: ''; grid-area: 1 / 1; padding-top: var(--r); }
+.vc__ph .film { grid-area: 1 / 1; border-radius: 1.75rem; }
+.vc__ph .film:focus-visible { border-radius: 1.75rem; }
+.vc__ph .film__s { position: absolute; inset: 0; }
+/* люди в кадре стоят в верхней половине: широкая карточка не должна срезать им головы */
+.lsp:is([data-k="photo"], [data-k="video"]) .vc .film__s img:not(.is-p) { object-position: 50% 25%; }
+.lsp:is([data-k="photo"], [data-k="video"]) .vc .film__s img[src*="c-minuta-2"] { object-position: 50% 100%; }
+/* у белых снимков край не растворяется в странице */
+.vc__ph .film::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(17, 17, 22, .06); pointer-events: none; }
+/* люди: портрет целиком, слова рядом */
+.lst--p .vc { grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); }
+.lst--p .vc__ph { --r: 125%; }
+/* нажатие на карточку открывает страницу варианта */
+.vc, .cp__ph, .lsp .film { cursor: pointer; }
+/* занят или не подходит: стоит в конце, фото приглушено, слова читаются */
+:is(.vc__ph, .cp__ph) img { transition: opacity .3s; }
+.vc.is-no .vc__ph img, .cp__c.is-no .cp__ph img { opacity: .5; }
+.vc.is-no :is(.vc__h, .fx, .vc__p b), .cp__c.is-no :is(.cp__h, .cp__p b) { color: var(--ink-2); }
+/* слова: от имени к цене и действию */
+.vc__t { display: flex; flex-direction: column; min-width: 0; font-size: 1rem; line-height: 1.45; }
+.vc__h { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.vc__h h2 { font-size: 1.75rem; line-height: 1.18; font-weight: 500; letter-spacing: -.03em; }
+.vc__h h2 button, .cp__h h2 button { font-weight: inherit; letter-spacing: inherit; text-align: left; transition: color .2s; }
+@media (hover: hover) { .vc__h h2 button:hover, .cp__h h2 button:hover { color: var(--ink-3); } }
+.vc__h .hrt { margin: -.3125rem -.9375rem -.375rem 0; }
+/* на широком экране закладка рядом с именем: у правого края её закрывала кнопка Брифика */
+@media (min-width: 1100px) { .vc__h { align-items: center; justify-content: flex-start; gap: .125rem; } .vc__h .hrt { margin-right: 0; } }
+.vc .fx { margin-top: 1.25rem; }
+.vc__h h2, .cp__h h2, .vc__n, .vc__no { text-wrap: balance; }
+.vc__n { margin-top: 1.125rem; color: var(--ink-3); }
+.vc__no { margin-top: 1.125rem; color: var(--ink); }
+.vc__f { margin-top: auto; padding-top: 1.75rem; }
+.vc__p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .75rem; color: var(--ink-2); }
+.vc__p b { font-size: 1.625rem; line-height: 1.2; font-weight: 500; letter-spacing: -.032em; color: var(--ink); }
+.vc__p > span { text-wrap: balance; }
+.vc__d:not(:empty) { margin-top: .625rem; }
+.vc__a { margin-top: 1.375rem; }
+.vc__d:not(:empty) + .vc__a { margin-top: 1rem; }
+/* ---------- сравнение: крупные фото рядом, под ними факты строками ---------- */
+.cp { container: cp / inline-size; margin-top: 2.5rem; }
+/* --lb подписи строк слева, --bl запас слева под прозрачный край, --k сколько столбцов видно целиком, --st сколько видно от следующего: по нему понятно, что ряд листается; --br насколько ряд заходит за поле страницы, --pe сколько от последнего целого столбца до этого поля: в конце ряда слева тоже стоит целый столбец */
+:where(.cp) > * { --gp: 1.5rem; --lb: 0px; --bl: var(--pad); --br: .75rem; --st: 4.5rem; --k: 2; --w: calc((100cqw - var(--lb) + var(--br) - var(--st)) / var(--k) - var(--gp)); --pe: calc(var(--gp) + var(--st) - var(--br)); --all: calc((100cqw - var(--lb) + var(--gp)) / var(--c, 2) - var(--gp)); }
+/* помещаются все: листать нечего */
+.cp--1 > * { --w: min(100cqw - var(--lb), 35rem); --pe: 0px; }
+.cp--2 > * { --w: var(--all); --pe: 0px; }
+/* фото, имя, цена, кнопка и по строке на каждый факт: у всех на одной высоте */
+.cp__g { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, auto) repeat(var(--f), auto); }
+.cp__r, .cp__b { display: grid; grid-auto-flow: column; grid-auto-columns: var(--w); justify-content: start; column-gap: var(--gp); margin-left: calc(var(--lb) - var(--bl)); margin-right: calc(-1 * var(--br)); padding-left: var(--bl); padding-right: calc(var(--br) + var(--pe)); scroll-padding-left: var(--bl); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.cp__r::-webkit-scrollbar, .cp__b::-webkit-scrollbar { display: none; }
+.cp .fade-r.has-l { --fl: 0px; }
+/* ряд всегда встаёт по началу столбца; та строка, которую везёт соседняя, сама не прилипает */
+.cp .is-led { scroll-snap-type: none; }
+/* прозрачный край ложится только на неполный столбец, и от этого столбца видно одно фото: слова появятся, когда он выедет весь */
+.cp .fade-r.has-r { --fr: min(7.5rem, var(--gp) + var(--st)); }
+/* гаснут сами слова, а не обёртки: на телефоне у обёртки display: contents, и её прозрачность не работает */
+.cp__t > *, .cp__h > h2, .cp__ph .hrt, .cp__b button { transition: opacity .25s; }
+.cp__x { transition: background .2s, color .2s, opacity .25s; }
+.cp__c.is-cut :is(.cp__t > *, .cp__h > *, .hrt), .cp__b .is-cut { opacity: 0; pointer-events: none; }
+.cp__r { position: relative; grid-area: 1 / 1 / -1 / -1; grid-template-rows: subgrid; row-gap: 0; min-width: 0; margin-block: -.25rem; padding-block: .25rem; }
+.cp__c { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: 1 / -1; min-width: 0; }
+.cp__c, .cp__b button { scroll-snap-align: start; }
+.cp__t { display: contents; }
+.cp__ph { position: relative; }
+.cp .film { aspect-ratio: 1; border-radius: 1.5rem; }
+.cp .film:focus-visible { border-radius: 1.5rem; }
+/* фото кончились — дальше едет сам ряд */
+.cp .film__s { overscroll-behavior-x: auto; }
+.cp--p .film { aspect-ratio: 4 / 5; }
+.cp--1 .film, .cp--2 .film { aspect-ratio: 4 / 3; }
+.cp--p.cp--1 .film, .cp--p.cp--2 .film { aspect-ratio: 1; }
+/* закладка на фото; значок в круге, чтобы читался на любом снимке */
+.cp__ph .hrt { position: absolute; z-index: 1; right: .375rem; top: .375rem; background: none; color: #fff; }
+.cp__ph .hrt::before { content: ''; position: absolute; inset: .25rem; border-radius: 50%; background: rgba(17, 17, 22, .2); -webkit-backdrop-filter: blur(.5rem); backdrop-filter: blur(.5rem); transition: background .2s; }
+.cp__ph .hrt svg { position: relative; }
+.cp__ph .hrt[aria-pressed=true] { color: var(--ink); }
+.cp__ph .hrt[aria-pressed=true]::before { background: #fff; }
+@media (hover: hover) { .cp__ph .hrt[aria-pressed=false]:hover::before { background: rgba(17, 17, 22, .45); } }
+.cp__h { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; margin-top: 1.125rem; }
+.cp__h h2 { min-width: 0; font-size: 1.3125rem; line-height: 1.24; font-weight: 500; letter-spacing: -.024em; }
+.cp__x { margin: -.5625rem -.75rem -.5625rem 0; color: var(--ink-3); }
+/* у последнего столбца рамка фокуса иначе обрезалась бы краем ряда */
+.cp__x:focus-visible { outline-offset: -.25rem; }
+.cp__p { margin-top: .375rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.cp__p b { display: block; font-size: 1.3125rem; line-height: 1.3; font-weight: 400; letter-spacing: -.024em; color: var(--ink); }
+.cp__p .cp__no { display: block; margin-top: .25rem; font-size: 1rem; color: var(--ink); }
+/* в узком столбце время переносится, точка и часы остаются у первой строки */
+.cp__p .live { margin-top: .25rem; white-space: normal; }
+/* ответил про дату — строка о ней встаёт на место «В сети», поэтому кнопки не сдвигаются */
+.cp__p .dt { margin-top: .25rem; line-height: 1.4; }
+/* столбец бывает у́же карточки: тогда «Подробнее» встаёт под главной, у всех одинаково */
+.cp__a { flex-wrap: wrap; margin-top: 1rem; padding-bottom: 2rem; }
+/* строка факта: линия под целыми столбцами; подпись стоит на месте, вбок едут только значения */
+.cp__l { grid-column: 1; align-self: stretch; display: flex; gap: .5rem; margin-right: var(--pe); padding-top: .9375rem; border-top: 1px solid var(--line); font-size: .9375rem; line-height: 1.5rem; color: var(--ink-3); }
+.cp__l svg { flex: none; margin-top: .125rem; }
+.cp__v { min-width: 0; padding: 2.625rem .5rem 1.125rem 0; font-size: 1.0625rem; line-height: 1.5rem; letter-spacing: -.01em; text-wrap: pretty; }
+.cp__v.is-no { color: var(--ink-3); }
+/* имена и цены под шапкой сайта */
+.cp__bar { position: sticky; z-index: 5; top: var(--ch); height: 0; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.cp__bar.is-on { opacity: 1; visibility: visible; }
+.cp__bar::before { content: ''; position: absolute; top: 0; left: calc(-1 * var(--pad)); right: calc(-1 * var(--br)); height: 4.25rem; background: #fff; }
+.cp__bar::after { content: ''; position: absolute; top: 4.1875rem; left: 0; right: var(--pe); height: 1px; background: var(--line); }
+.cp__b { position: relative; height: 4.25rem; align-items: center; }
+.cp__b button { display: block; min-width: 0; padding-right: .5rem; text-align: left; font-size: 1rem; line-height: 1.35; }
+.cp__b b { display: block; overflow: hidden; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; text-overflow: ellipsis; }
+.cp__b span { color: var(--ink-2); }
+/* стрелки в начале левого столбца: у фото, а когда фото ушли вверх, в липкой строке на том же месте */
+.cp .rw__n { display: none; z-index: 1; margin: 0; }
+.cp__g > .rw__n { grid-area: 1 / 1; justify-self: start; align-self: start; }
+.cp__bar .rw__n { position: absolute; top: .75rem; left: 0; }
+/* места хватает: слева своим столбцом стоят стрелки и подписи строк */
+@container cp (min-width: 47.5rem) {
+  :where(.cp) > * { --lb: 10.25rem; --bl: 1.25rem; }
+  .cp__v { padding-top: 1rem; }
+  .cp .rw__n:not([hidden]) { display: flex; }
+}
+@container cp (min-width: 53.75rem) { .cp--3 > * { --c: 3; --w: var(--all); --pe: 0px; } }
+/* таблица во всю страницу: фото становятся шире, но не выше, и первые строки видны сразу; портрет не растягиваем, чтобы не срезать лицо */
+@container cp (min-width: 66.25rem) {
+  :where(.cp) > * { --k: 3; }
+  .cp--p.cp--2 > *, .cp--p.cp--1 > * { --c: 3; --w: var(--all); }
+  .cp--4 > * { --c: 4; --w: var(--all); --pe: 0px; }
+  .cp .film { aspect-ratio: 6 / 5; }
+  .cp--1 .film, .cp--2 .film { aspect-ratio: 16 / 9; }
+  .cp--3 .film { aspect-ratio: 4 / 3; }
+  .cp--4 .film { aspect-ratio: 1; }
+  .cp--p .film { aspect-ratio: 1; }
+  .cp--p.cp--1 .film, .cp--p.cp--2 .film, .cp--p.cp--3 .film { aspect-ratio: 8 / 7; }
+  .cp--p.cp--4 .film { aspect-ratio: 4 / 5; }
+}
+/* ноутбук: подписи и просветы чуть теснее, чтобы две кнопки помещались рядом */
+@container cp (min-width: 71.875rem) and (max-width: 79rem) { :where(.cp) > * { --lb: 9.5rem; --gp: 1.25rem; } }
+/* планшет: ряд, как на «Вашей свадьбе», уходит за край окна */
+@media (min-width: 761px) and (max-width: 1099px) { :where(.cp) > * { --br: var(--out); --st: 8.125rem; } }
+/* компьютер: целые столбцы ровно в ширину страницы. Следующий уходит под Брифика, а когда чат свёрнут, за край окна. 36px — на столько на ноутбуке у́же страница */
+@media (min-width: 1100px) {
+  :where(.cp) > * { --br: calc(var(--gap) + 2rem); --pe: 0px; --w: calc((100cqw - var(--lb) + var(--gp)) / var(--k) - var(--gp)); }
+  :where(.is-fold .cp) > * { --br: calc(var(--out) + clamp(0px, 49.1875rem - 50vw, 2.25rem)); }
+  .cp .fade-r.has-r { --fr: 0px; }
+  .is-fold .cp .fade-r.has-r { --fr: min(7.5rem, var(--br)); }
+  .cab:not(.is-fold) .cp:not(.cp--p, .cp--1, .cp--2, .cp--3) .film { aspect-ratio: 6 / 5; }
+  /* рядом с Брификом: портреты невысокие, чтобы кнопки были видны сразу; остался один вариант — столбец той же ширины, что и в ряду */
+  .cab:not(.is-fold) .cp--p:not(.cp--3) .film { aspect-ratio: 8 / 7; }
+  .cab:not(.is-fold) .cp--1 > * { --w: calc((100cqw - var(--lb) + var(--gp)) / 2 - var(--gp)); }
+  .cab.is-side:not(.is-fold) .chat { z-index: 6; }
+}
+@media (min-width: 2048px) { :where(.is-fold .cp) > * { --k: 4; } }
+@media (max-width: 760px) {
+  .cp { margin-top: 1.5rem; }
+  :where(.cp) > * { --gp: .75rem; --br: var(--pad); --pe: 0px; }
+  .cp .fade-r.has-l { --fl: var(--bl); }
+  .cp .fade-r.has-r { --fr: 1.5rem; }
+  .cp .film, .cp .film:focus-visible { border-radius: 1.25rem; }
+  .cp__ph .hrt { right: .125rem; top: .125rem; }
+  /* имени отдана вся ширина столбца, крестик стоит у цены */
+  .cp__h { display: contents; }
+  .cp__h h2 { grid-row: 2; margin-top: .75rem; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.016em; }
+  .cp__x { grid-row: 3; grid-column: 1; justify-self: end; margin: -.375rem -.8125rem -.75rem 0; }
+  .cp__p { grid-row: 3; grid-column: 1; margin-top: .25rem; }
+  .cp__p b { padding-right: 2rem; font-size: 1.125rem; }
+  .cp__a { grid-row: 4; margin-top: .75rem; padding-bottom: 1rem; }
+  .cp__l { margin-right: calc(-1 * var(--br)); padding-top: .8125rem; }
+  .cp__v { padding: 2.375rem 0 .875rem; font-size: 1rem; line-height: 1.375rem; letter-spacing: 0; }
+}
+/* чат рядом: кнопки Брифика внизу нет, и лишнего поля под строками тоже */
+@media (min-width: 1100px) { .cab:not(.is-fold) .cp { margin-bottom: -3.5rem; } }
+/* телефон: два варианта целиком и край третьего */
+@container cp (max-width: 30rem) {
+  :where(.cp) > * { --w: calc((100cqw - 2 * var(--gp)) / 2); }
+  .cp--1 > * { --w: 100cqw; }
+}
+/* самые узкие телефоны: длинное слово не выходит из своего столбца */
+@container cp (max-width: 21.25rem) {
+  .cp__h h2 { font-size: 1rem; }
+  .cp__v { font-size: .9375rem; }
+}
+.menu--i button > span:has(> .menu__i) { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); column-gap: .875rem; align-items: center; }
+.menu__i { grid-row: 1 / 3; width: 3.75rem; height: 2.875rem; border-radius: .625rem; overflow: hidden; background: var(--soft-2); }
+.menu__i img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.menu--i small { margin-top: 0; align-self: start; }
+/* ---------- подобрать ещё ---------- */
+.lmr { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: 100%; margin-top: 5.5rem; padding: 2.25rem 2.5rem; border-radius: 1.75rem; background: var(--soft); transition: background .2s; }
+@media (hover: hover) { .lmr:hover { background: var(--soft-2); } }
+.lmr:focus-visible { border-radius: 1.75rem; }
+.lmr b { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 500; letter-spacing: -.028em; }
+.lmr small { display: block; margin-top: .375rem; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.lmr i { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fff; }
+/* ---------- окно фильтров ---------- */
+/* прокручиваются только условия, кнопка всегда на виду */
+.mdl.lwin { display: flex; flex-direction: column; max-height: calc(100vh - 3rem); max-height: calc(100dvh - 3rem); padding-bottom: 0; overflow: hidden; }
+.lw { display: flex; flex-direction: column; min-height: 0; }
+.lw__b { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 1.25rem -2rem 0; padding: .25rem 2rem 1.75rem; overflow-y: auto; overscroll-behavior: contain; }
+.lw .mdl__f { position: relative; flex: none; margin-top: 0; padding: .25rem 0 2rem; }
+.lw .mdl__f::before { content: ''; position: absolute; inset: auto 0 100%; height: 1.75rem; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+/* две короткие группы стоят в одном ряду */
+.lw section { flex: 1 1 100%; min-width: 0; }
+.lw section.is-s { flex: 0 1 auto; }
+.lw h3 { margin-bottom: .625rem; font-size: 1rem; line-height: 1.4; font-weight: 500; }
+.lw section > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lw section button { min-height: 2.75rem; padding: .5rem 1.125rem; border-radius: 1.375rem; background: var(--soft); font-size: 1rem; line-height: 1.3; transition: background .2s, color .2s; }
+@media (hover: hover) { .lw section button:hover { background: var(--soft-2); } }
+.lw section button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.lw section button[disabled] { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink-4); pointer-events: none; }
+/* ---------- карта ---------- */
+.mapb { display: grid; grid-template-columns: minmax(0, 1fr) 24.5rem; gap: 2rem; margin-top: 2.5rem; }
+/* карточка ровно по высоте карты: фото занимает всё, что осталось от слов, и кнопки всегда на экране */
+.mapb__c { display: grid; }
+.mapb .vc { display: flex; flex-direction: column; gap: 0; }
+.mapb .vc__ph { --r: 0; flex: 1 1 auto; min-height: 10.5rem; }
+.mapb .vc__t { margin-top: 1.125rem; }
+.mapb .vc__h h2 { font-size: 1.5rem; }
+.mapb .fx { gap: .375rem; margin-top: .75rem; }
+.mapb .vc__f { padding-top: 1rem; }
+.mapb .vc__a { margin-top: 1rem; }
+@media (min-width: 901px) and (max-height: 808.4px), (min-width: 901px) and (max-height: 940px) and (min-aspect-ratio: 1470/940), (min-width: 901px) and (max-width: 1099.98px) and (max-height: 940px), (min-width: 901px) and (max-height: 940px) and (hover: none), (min-width: 901px) and (max-height: 940px) and (pointer: coarse) { .mapb .vc__ph { min-height: 7.5rem; } .mapb .vc__n { display: none; } }
+.map { position: relative; border-radius: 1.75rem; overflow: hidden; background: #F1F1F3; }
+.map__in { position: absolute; }
+.map__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.map__park { fill: #E6EAE5; }
+.map__water { fill: #DBE3E9; }
+.map__river { fill: none; stroke: #DBE3E9; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.map__river--s { stroke-width: 3.5; }
+.map__river--b { stroke-width: 16; }
+.map__road { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.map__road--s { stroke-width: 2.6; }
+.map__ring { fill: none; stroke: #fff; stroke-width: 5; }
+.map__ring--m { stroke-width: 7; }
+.map__ring--s { stroke-width: 4; }
+.map__ring--c { stroke-width: 3.5; stroke-dasharray: 10 7; }
+.map__city { fill: #E8E8EB; }
+.map__town { fill: #fff; stroke: #C9C9CF; stroke-width: 1.5; }
+.map__hi { fill: #E2E2E6; }
+/* --u: единиц рисунка в пикселе; подписи одного размера при любом приближении */
+.map__lb { font: 400 calc(.9375rem * var(--u, 1)) var(--font); fill: #7C7D87; }
+.map__lb--c { font-size: calc(1.25rem * var(--u, 1)); font-weight: 500; fill: var(--ink-2); }
+.map__lb--m, .map__lb--r, .map__lb--p, .map__lb--w { font-size: calc(.875rem * var(--u, 1)); }
+.map__lb--w { fill: #7D93A3; }
+.pin { position: absolute; z-index: 1; display: flex; align-items: center; gap: .375rem; transform: translate(-50%, -50%); height: 2.5rem; padding: 0 .9375rem; border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow-pop); font-size: .9375rem; font-weight: 500; white-space: nowrap; transition: background .2s, color .2s; }
+.pin svg { flex: none; margin-left: -.1875rem; }
+.pin::before { content: ''; position: absolute; inset: -.25rem; }
+@media (hover: hover) { .pin:hover { z-index: 3; background: var(--soft-2); } }
+.pin[aria-pressed=true] { z-index: 2; background: var(--ink); color: #fff; }
+/* тем, кому не хватило места, остаётся точка; под курсором и по нажатию она раскрывается в ценник */
+.pin--s:not(:hover, :focus-visible, [aria-pressed=true]) { width: 1.25rem; height: 1.25rem; padding: 0; border: .25rem solid #fff; background: var(--ink-2); font-size: 0; }
+.pin--s:not(:hover, :focus-visible, [aria-pressed=true])::before { inset: -.875rem; }
+.pin:focus-visible { border-radius: 1.25rem; }
+
+@media (max-width: 1169.6px), (max-width: 1360px) and (hover: none), (max-width: 1360px) and (pointer: coarse) {
+  .vc { gap: 2.5rem; }
+  .vc__h h2 { font-size: 1.625rem; }
+}
+@media (max-width: 1099.98px), (max-width: 1240px) and (hover: none), (max-width: 1240px) and (pointer: coarse) {
+  .vc { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; }
+  .vc__ph { --r: 75%; }
+  .lst--p .vc { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+  .mapb { grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; }
+}
+@media (max-width: 1099px) {
+  .lh h1 { font-size: 2.125rem; }
+}
+@media (max-width: 900px) {
+  .lst { gap: 4rem; }
+  .lmr { margin-top: 4rem; }
+  .vc { display: block; }
+  .vc__ph { --r: 62.5%; }
+  .vc__t { margin-top: 1.25rem; }
+  .vc__f { padding-top: 1.25rem; }
+  .lst--p .vc { display: grid; }
+  .lst--p .vc__t { margin: 0; }
+  .mapb, .mapb__c, .mapb .vc { display: block; }
+  .mapb .vc__ph { --r: 62.5%; min-height: 0; }
+  .mapb__c { margin-top: 1.25rem; }
+}
+@media (max-width: 760px) {
+  .lh { grid-template-columns: minmax(0, 1fr) auto; gap: .875rem .5rem; }
+  .lh h1 { font-size: 1.875rem; }
+  /* под названием то, что показать, ниже вид: в пустых закладках вида нет, а теги остаются под рукой на том же месте */
+  .lh__v { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+  .lh .seg { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .lh .seg button { padding: 0 .5rem; }
+  .lh .rw__f { grid-column: 1 / -1; grid-row: 2; order: 0; margin-left: 0; }
+  .lh .rw__f:empty { display: none; }
+  .lh .rw__f button { height: 2.75rem; border-radius: 1.375rem; }
+  .lh .rw__f button::after { inset: 0; }
+  .lf { grid-column: 1 / -1; grid-row: 4; flex-wrap: nowrap; gap: .5rem; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
+  .lf::-webkit-scrollbar { display: none; }
+  .lf.fade-r.has-r { --fr: 1.5rem; }
+  .lf__l, .lf__r { display: contents; }
+  .lf__l > *, .lf__r > * { flex: none; }
+  .lf .lf__c { margin-right: 0; }
+  /* порядок последним, как на компьютере: на карте его нет, и условия при этом не сдвигаются */
+  .lf .lf__m { order: -2; margin: 0 .875rem 0 0; }
+  .lh__o { margin: 0 0 0 .625rem; }
+  .lf .lf__u { order: -1; }
+  .lst { gap: 3.5rem; margin-top: 1.5rem; }
+  .vc__ph, .mapb .vc__ph { --r: 80%; }
+  .vc__ph .film, .vc__ph .film:focus-visible { border-radius: 1.5rem; }
+  .lst--p .vc { display: block; }
+  .lst--p .vc__ph { --r: 100%; }
+  .vc__t, .lst--p .vc__t { margin-top: 1rem; }
+  .vc__h h2 { font-size: 1.5rem; }
+  .vc__p b { font-size: 1.5rem; }
+  .lmr { margin-top: 3.5rem; padding: 1.5rem 1.25rem 1.5rem 1.5rem; border-radius: 1.5rem; }
+  .lmr b { font-size: 1.25rem; }
+  .lmr i { width: 3rem; height: 3rem; }
+  .lsp .nil { margin-top: 2.25rem; }
+  .nf { margin-top: 2.75rem; }
+  .nf__f { --w: 9.75rem; margin-bottom: 1.75rem; }
+  .nf__f > span { border-radius: 1.5rem; }
+  .nf h2 { font-size: 1.5rem; }
+  .nf p { margin: .625rem 0 1.5rem; font-size: 1rem; }
+  .mdl.lwin { max-height: calc(100vh - 2.5rem); max-height: calc(100dvh - 2.5rem); }
+  .lw__b { margin: 1rem -1.25rem 0; padding: .25rem 1.25rem 1.5rem; }
+  .lw section button { padding: .5rem .875rem; }
+  .lw .mdl__f { padding: .25rem 0 calc(1.25rem + env(safe-area-inset-bottom)); }
+  .lw .mdl__f .btn { flex: 1; }
+  .mapb { margin-top: 1.5rem; }
+  .map { margin: 0 calc(-1 * var(--pad)); border-radius: 0; }
+  .map__lb--m, .map__lb--r, .map__lb--p { display: none; }
+  .map__lb { font-size: calc(.875rem * var(--u, 1)); }
+  .map__lb--c { font-size: calc(1.125rem * var(--u, 1)); }
+}
+/* ---------- рядом чат: фото во всю ширину, под ним слева факты, справа цена и кнопки ---------- */
+@media (min-width: 1100px) {
+  .lst { gap: 5rem; }
+  .lst .vc { display: block; }
+  .lst .vc__ph { --r: 50%; }
+  .lst .vc__t { display: grid; grid-template-columns: minmax(0, 1fr) clamp(18.75rem, 24vw, 22rem); column-gap: 2.5rem; align-items: start; margin-top: 1.5rem; }
+  .lst .vc__t > * { grid-column: 1; }
+  .lst .vc__t > .vc__f { grid-column: 2; grid-row: 1 / span 8; margin: 0; padding: 0; }
+  .lst .vc__a { margin-top: 1.125rem; }
+  .lst--p .vc { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); gap: 2.5rem; }
+  .lst--p .vc__ph { --r: 125%; }
+  .lst--p .vc__t { display: flex; align-items: stretch; margin: 0; }
+  .lst--p .vc__t > .vc__f { max-width: 23.75rem; margin-top: auto; padding-top: 1.75rem; }
+  .lst--p .vc__a { margin-top: 1.375rem; }
+  .mapb { grid-template-columns: minmax(0, 1fr) 22.5rem; gap: 1.5rem; }
+}
+@media (min-width: 1100px) and (max-width: 1169.6px), (min-width: 1100px) and (max-width: 1360px) and (hover: none), (min-width: 1100px) and (max-width: 1360px) and (pointer: coarse) { .mapb { grid-template-columns: minmax(0, 1fr) 20rem; } }
+
+/* колонка почти равна пределу кнопок: пусть кнопки доходят до её края */
+@media (min-width: 1100px) and (max-width: 1118px), (min-width: 1100px) and (max-width: 1300px) and (hover: none), (min-width: 1100px) and (max-width: 1300px) and (pointer: coarse) { .lst--p .vc__t > .vc__f { max-width: none; } }
+
+/* узкое окно и чат рядом: теги с числами не доходят до переключателя */
+@media (min-width: 1100px) and (max-width: 1279px) and (hover: none), (min-width: 1100px) and (max-width: 1279px) and (pointer: coarse) {
+  .cab:not(.is-fold) .lh { --tp: .75rem; column-gap: .75rem; }
+  .cab:not(.is-fold) .lh h1 { font-size: 2.125rem; }
+  .cab:not(.is-fold) .lh .rw__f button { padding: 0 var(--tp); }
+}
+/* ---------- чат сложен: карточки стоят рядом, одинаковые части на одной высоте ---------- */
+@media (min-width: 1100px) {
+  .is-fold .lst { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-bottom: -4.5rem; }
+  .is-fold .lst--p { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .is-fold .lst .vc { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; gap: 0; padding-bottom: 4.5rem; }
+  .is-fold .lst .vc__ph { --r: 62.5%; }
+  .is-fold .lst--p .vc__ph { --r: 125%; }
+  .is-fold .lst .vc__t { grid-row: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; margin-top: 1.25rem; }
+  .is-fold .lst .vc__t > .vc__f { max-width: none; display: flex; flex-direction: column; grid-column: 1; grid-row: 3; align-self: stretch; margin: 0; padding-top: 1.25rem; }
+  /* у одной карточки под ценой есть строка, у соседней нет: цены и кнопки всё равно стоят вровень */
+  .is-fold .lst .vc__a { margin-top: auto; padding-top: 1.25rem; }
+  .is-fold .mapb { grid-template-columns: minmax(0, 1fr) 24.5rem; }
+  /* на ноутбуке у края стоит Брифик: страница чуть у́же, и он не касается карточек */
+  .is-side.is-fold .pg--l { padding-right: clamp(0px, 49.1875rem - 50vw, 2.25rem); }
+  /* карта занимает экран до низа, под ней прокручивать нечего */
+  .pg--l:has(.mapb) { padding-bottom: 1.5rem; }
+}

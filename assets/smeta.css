@@ -1,0 +1,14 @@
+/* плашка сметы: справа, на строке суммы, «Добавить расходы» */
+.sm__g { flex: none; align-self: flex-start; margin-top: .25rem; }
+/* выбраны все: рядом с «Выбрано 6 из 6» стоит следующий шаг */
+.sm__o { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
+.sm__o .btn { flex: none; margin-top: -.6875rem; }
+/* плашка ушла за верх экрана: внизу телефона остаётся сумма, нажатие возвращает к плашке */
+.mb__s { flex: 1; min-width: 0; align-self: center; display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 3rem; padding: 0 1.25rem; border-radius: 1.5rem; background: #fff; box-shadow: var(--shadow-pop); font-size: .9375rem; white-space: nowrap; color: var(--ink-2); animation: fade .25s ease both; }
+.mb__s b { font-size: 1.125rem; font-weight: 500; letter-spacing: -.022em; color: var(--ink); }
+@media (max-width: 760px) {
+  /* на телефоне кнопка внизу плашки: сначала сумма и из чего она, потом «Добавить» */
+  .sm__g { order: 1; align-self: stretch; margin-top: 1.5rem; }
+  .sm__o { display: block; }
+  .sm__o .btn { width: 100%; margin: 1rem 0 .375rem; }
+}

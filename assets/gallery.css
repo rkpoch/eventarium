@@ -1,0 +1,317 @@
+/* ---------- верх страницы: название и ответы из запроса тегами ---------- */
+.pg--g { padding-bottom: 7.5rem; }
+.ph--g { margin-top: 2.25rem; }
+.ph--g h1 { font-size: 3.25rem; line-height: 1.05; letter-spacing: -.045em; }
+/* видны все ответы, лишние переходят на следующую строку. «Изменить» стоит сразу после последнего и переходит вместе с ним */
+.tgs, .tgs__e { display: flex; align-items: center; gap: .5rem; }
+.tgs { flex-wrap: wrap; margin-top: 1.5rem; }
+.tg { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 999px; background: var(--soft); font-size: 1rem; white-space: nowrap; transition: background .2s; }
+.tgs .lnk { min-height: 2.75rem; margin-left: .625rem; }
+/* в один ряд ответы встают только на телефоне: прозрачный край и перетаскивание нужны там */
+@media (min-width: 761px) { .tgs.fade-r { -webkit-mask-image: none; mask-image: none; cursor: auto; } }
+@media (hover: hover) { button.tg:hover { background: var(--soft-3); } }
+/* ---------- смета: сумма, полоса по разделам и подписи к ней ---------- */
+.sm { margin-top: 2.25rem; padding: 2rem 2.25rem 1.75rem; border-radius: 2rem; background: var(--soft); }
+.sm__t { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
+.sm__n { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.25rem; }
+.sm__n > b { font-size: 3.5rem; line-height: 1.05; font-weight: 500; letter-spacing: -.045em; }
+.sm__n p { font-size: 1.125rem; line-height: 1.4; color: var(--ink-2); }
+/* что вошло в названный бюджет, а что можно добавить */
+.sm__n .sm__p { flex-basis: 100%; margin-top: .75rem; font-size: 1rem; text-wrap: balance; }
+.sm__e { font: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1px; text-underline-offset: .3125rem; transition: color .2s, text-decoration-color .2s; }
+@media (hover: hover) { .sm__e:hover { color: var(--ink); text-decoration-color: currentColor; } }
+.sm [data-p=venue] { --c: #4E25DB; }
+.sm [data-p=catering] { --c: #6B49F5; }
+.sm [data-p=team] { --c: #876CFF; }
+.sm [data-p=concept] { --c: #A28CFF; }
+.sm [data-p=tech] { --c: #BAA7FF; }
+/* полоса и подписи — две одинаковые строки, поэтому подпись всегда стоит ровно у края своей части */
+.sm__v { position: relative; margin-top: 2.75rem; padding: 4rem 0; }
+/* раздел один: полоса ничего не делит, а его сумма уже стоит выше */
+.sm__v:not(:has([data-e=b])) { display: none; }
+.sm__b { display: flex; height: 1.5rem; }
+.sm__b i, .sm__k > * { flex: 0 1 0; min-width: var(--w, 3.75rem); margin-left: .25rem; transition: flex-grow .6s var(--ease), min-width .6s var(--ease), margin .6s var(--ease), opacity .2s, background .2s; }
+.sm__b i { position: relative; border-radius: .1875rem; background: var(--c); cursor: pointer; }
+/* ловит курсор и палец и рядом с полосой */
+.sm__b i::before { content: ''; position: absolute; inset: -.625rem 0; }
+.sm__v [data-e=z] { min-width: 0; margin-left: 0; opacity: 0; visibility: hidden; }
+.sm__v [data-e^=a] { margin-left: 0; }
+.sm__b [data-e^=a] { border-top-left-radius: .5625rem; border-bottom-left-radius: .5625rem; }
+.sm__b [data-e$=b] { border-top-right-radius: .5625rem; border-bottom-right-radius: .5625rem; }
+.sm__k { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.sm__k button { align-self: flex-start; text-align: left; white-space: nowrap; pointer-events: auto; }
+.sm__k [data-s=b] { align-self: flex-end; }
+/* справа налево: пока часть шире подписи, та стоит слева; когда уже — прижата к правому краю и продолжается влево, а не за полосу */
+.sm__cap { display: block; width: max-content; font-style: normal; direction: ltr; }
+.sm__k [data-e$=b] { direction: rtl; }
+.sm__k [data-e$=b] .sm__cap { margin-right: auto; }
+.sm__k span { display: block; width: max-content; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; font-size: .9375rem; line-height: 1.4; color: var(--ink-2); }
+.sm__k b { display: block; margin-top: .125rem; font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: -.015em; }
+.sm__b .is-dim { background: var(--soft-3); }
+.sm__k .is-dim, .sm__l .is-dim { opacity: .4; }
+/* в части выбраны все */
+.sm__k svg { margin: -.1875rem 0 0 .25rem; vertical-align: middle; color: var(--ink); }
+/* выбранные строками; отступ внутри, чтобы высота блока росла плавно */
+.sm__c { position: relative; }
+.sm__c > div { padding: 2.25rem 0 .5rem; }
+.sm__h { font-size: 1.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.022em; }
+.sm__l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 4.5rem; margin-top: 1.25rem; }
+.sm__l li { display: flex; align-items: center; gap: 1.5rem; min-width: 0; transition: opacity .2s; }
+.sm__i { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 1rem; text-align: left; }
+.sm__i img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 1rem; object-fit: cover; background: var(--soft-3); }
+.sm__i b, .sm__r b { display: block; font-size: 1.0625rem; line-height: 1.4; font-weight: 500; letter-spacing: -.015em; }
+.sm__i small { display: block; font-size: .9375rem; line-height: 1.4; color: var(--ink-3); }
+.sm__i small i { font-style: normal; color: var(--ink); }
+.sm__i small i::before { content: ', '; color: var(--ink-3); }
+.sm__r { flex: none; display: grid; justify-items: end; }
+.sm__r .lnk { position: relative; min-height: 0; font-size: .9375rem; line-height: 1.4; }
+.sm__r .lnk::after { content: ''; position: absolute; inset: -.75rem -.875rem -.875rem; }
+/* бюджета нет: три уровня одним переключателем */
+.sm[data-m=l] .sm__n { display: block; flex: none; }
+.sm[data-m=l] .sm__n p { margin-top: .375rem; white-space: nowrap; }
+.lv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 30rem; margin-top: 1.625rem; padding: .25rem; border-radius: 1.5rem; background: var(--soft-3); }
+.lv button { padding: .5625rem .625rem .625rem; border-radius: 1.25rem; text-align: center; transition: background .2s, box-shadow .2s; }
+.lv span { display: block; font-size: 1rem; line-height: 1.35; font-weight: 500; letter-spacing: -.012em; }
+.lv small { display: block; font-size: .875rem; line-height: 1.35; color: var(--ink-2); }
+.lv [aria-checked=true] { background: #fff; box-shadow: 0 1px .1875rem rgba(17, 17, 22, .1), 0 .375rem .875rem -.5rem rgba(17, 17, 22, .2); }
+@media (hover: hover) { .lv [aria-checked=false]:hover { background: rgba(255, 255, 255, .5); } }
+/* ---------- ряды: стоят по линии заголовка, прокручиваются от края до края окна ---------- */
+:root { --out: max(var(--pad), calc(50vw - 41.5rem)); }
+.cab { overflow-x: clip; }
+.pg--g { overflow-anchor: none; }
+.rws { display: flex; flex-direction: column; gap: 4.25rem; margin-top: 4rem; }
+.rws > * { flex: none; }
+.rws:empty { display: none; }
+/* хотят через агентство: агентства сразу под сметой, подрядчики после них */
+.sm + .ags { margin-top: 4rem; }
+.ags + .rws { margin-top: 6.5rem; }
+.rw { min-width: 0; }
+/* раздел выбрали: ряд складывается; карточки по бокам от него видны, как и были, от края до края окна */
+.rw.is-out { overflow-x: visible; overflow-y: clip; pointer-events: none; }
+.rw__h { display: flex; align-items: center; gap: 1.25rem; min-height: 2.75rem; }
+.rw__h h2, .ags h2 { font-size: 1.875rem; line-height: 1.15; font-weight: 500; letter-spacing: -.032em; }
+.rw__f { display: flex; gap: .125rem; }
+.rw__f button { position: relative; height: 2.5rem; padding: 0 1rem; border-radius: 1.25rem; font-size: 1rem; font-weight: 500; letter-spacing: -.01em; color: var(--ink-3); white-space: nowrap; transition: background .2s, color .2s; }
+.rw__f button::after { content: ''; position: absolute; inset: -.125rem 0; }
+.rw__f i { margin-left: .125rem; font-style: normal; color: var(--ink-3); }
+.rw__f [aria-pressed=true] i { color: var(--ink-2); }
+.rw__f [aria-pressed=true] { background: var(--soft); color: var(--ink); }
+@media (hover: hover) { .rw__f button:hover { color: var(--ink); } }
+.rw__a { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
+.rw__a .lnk { min-height: 2.75rem; }
+.rw__n { display: flex; gap: .25rem; margin-left: -.75rem; }
+.rw__n[hidden] { display: none; }
+.rw__n .icon-btn { background: var(--soft); }
+.rw__n .icon-btn[disabled] { color: var(--ink-4); pointer-events: none; }
+@media (hover: hover) { .rw__n .icon-btn:hover { background: var(--ink); color: #fff; } }
+/* на экран встают три карточки и край следующей; уже 324 нельзя: в карточке две кнопки в одну строку */
+.rw__s { --w: clamp(20.25rem, (100vw - var(--out) - 11.875rem) / 3, 27.5rem); display: grid; grid-auto-flow: column; grid-auto-columns: var(--w); grid-template-rows: auto auto 1fr auto auto auto; justify-content: start; column-gap: 1.25rem; margin: .75rem calc(-1 * var(--out)) 0 -.5rem; padding: .5rem var(--out) .5rem .5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: .5rem; scrollbar-width: none; }
+.rws .rw__s { margin-left: calc(-1 * var(--out)); padding-left: var(--out); scroll-padding-left: var(--out); }
+/* прозрачный край не заходит на карточку, которая видна целиком */
+@media (min-width: 1100px) { .rws .rw > .rw__s.has-r { --fr: clamp(1.5rem, 100vw - var(--out) - 3 * var(--w) - 2.5rem, 7.5rem); } }
+@media (min-width: 761px) and (max-width: 1099px) { .rws .rw > .rw__s.has-r { --fr: clamp(1.5rem, 100vw - var(--out) - 2 * var(--w) - 1.25rem, 7.5rem); } }
+.rw__s::-webkit-scrollbar { display: none; }
+.rw__s.is-in > * { animation: fade .35s ease both; }
+/* ---------- карточка варианта ---------- */
+.cd { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; min-width: 0; cursor: pointer; scroll-snap-align: start; }
+.cd__ph { position: relative; display: block; border-radius: 1.5rem; background: var(--soft-2); overflow: hidden; aspect-ratio: 3 / 2; transition: transform .25s var(--ease), box-shadow .25s; }
+.cd__ph img { width: 100%; height: 100%; object-fit: cover; }
+.rw--s .cd__ph { aspect-ratio: 5 / 4; }
+.rw--s .cd__ph img { object-position: 50% 26%; }
+/* портрету макушка не должна упираться в край */
+.rw--s .cd__ph .is-p { object-position: 50% 14%; } .rw--s .cd__ph .is-p[src*="zhuravskaya"] { object-position: 50% 24%; }
+/* пара стоит у самого низа снимка: плитка держится за нижний край, иначе людей срезает */
+:is(.itg, .rw .cd__ph, .cc--f .film__s) img[src*="c-minuta-2"] { object-position: 50% 100% !important; }
+/* а здесь головы у верхнего края */
+.itg img:is([src*="c-sokolov-4"], [src*="c-plenka-3"], [src*="c-plenka-4"]) { object-position: 50% 0; }
+/* сколько всего фото, видно под курсором; на телефоне палец листает ряд, остальные фото на странице варианта */
+.cd .film { height: 100%; cursor: pointer; }
+/* трекпад и палец над фото двигают ряд */
+.cd .film__s { overscroll-behavior-x: auto; }
+.cd .film { border-radius: inherit; }
+.cd .film__i { padding: 2.75rem .875rem .75rem; opacity: 0; transition: opacity .2s; }
+@media (hover: hover) { .cd:not(.is-cut) .film:hover .film__i { opacity: 1; } }
+@media (hover: none) { .cd .film__s { overflow: hidden; } }
+/* какой вариант стоит в смете: белый кружок на фото, у выбранного с точкой. Сам он в стороне от нажатия: второе нажатие открывает страницу */
+.cr { position: absolute; z-index: 1; right: .375rem; top: .375rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: opacity .25s; }
+.cr[hidden] { display: none; }
+.cr::before { content: ''; position: absolute; inset: .5rem; border-radius: 50%; background: rgba(17, 17, 22, .2); -webkit-backdrop-filter: blur(.5rem); backdrop-filter: blur(.5rem); box-shadow: inset 0 0 0 2px #fff, 0 1px .375rem rgba(17, 17, 22, .22); transition: background .2s; }
+.cr::after { content: ''; position: absolute; inset: 1rem; border-radius: 50%; background: var(--ink); opacity: 0; transform: scale(.3); transition: opacity .15s, transform .25s var(--ease); }
+.cr[aria-checked=true] { pointer-events: none; }
+.cr[aria-checked=true]::before { background: #fff; }
+.cr[aria-checked=true]::after { opacity: 1; transform: none; }
+.cr:focus-visible { outline: 2px solid #fff; outline-offset: -.3125rem; }
+/* нажатие на саму карточку тоже ставит её в смету, и кружок показывает это заранее */
+@media (hover: hover) { .cd[data-act]:not(.is-cut):hover:not(:has(button:not(.cr):hover)) .cr[aria-checked=false]::before, .cr[aria-checked=false]:hover::before { background: rgba(255, 255, 255, .4); } }
+/* та же радиокнопка с подписью, на странице варианта */
+.rd { --rx: .5rem; position: relative; flex: none; display: flex; align-items: center; gap: .5625rem; height: 3rem; padding: 0 .5rem 0 var(--rx); font-size: 1rem; white-space: nowrap; }
+.rd[hidden] { display: none; }
+.rd::before { content: ''; flex: none; width: 1.375rem; height: 1.375rem; border-radius: 50%; box-shadow: inset 0 0 0 1.75px var(--ink); transition: background .2s; }
+.rd::after { content: ''; position: absolute; left: calc(var(--rx) + .3125rem); top: calc(50% - .375rem); width: .75rem; height: .75rem; border-radius: 50%; background: var(--ink); opacity: 0; transform: scale(.3); transition: opacity .15s, transform .25s var(--ease); }
+.rd[aria-checked=true]::after { opacity: 1; transform: none; }
+.rd:focus-visible { outline-offset: -.125rem; border-radius: 1.5rem; }
+@media (hover: hover) { .rd[aria-checked=false]:hover::before { background: var(--soft-3); } }
+@media (hover: hover) { .cd:not(.is-cut):hover .cd__ph { transform: translateY(-.25rem); box-shadow: 0 1.125rem 2rem -1.125rem rgba(48, 34, 74, .55); } }
+/* название и факты идут подряд; если у соседа название в две строки, лишнее место остаётся над ценой */
+.cd__b { grid-row: span 2; }
+/* текст заканчивается там, где начинается закладка, и дальше переносится */
+.cd__h, .cd__f { padding-right: 2.125rem; }
+.cd__h { position: relative; margin-top: 1rem; }
+.cd__h h3, .ag h3 { font-size: 1.25rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+/* имя ведёт на страницу варианта; строка невысокая, поэтому нажимается и чуть выше, и чуть ниже */
+.cd__h h3 button { position: relative; transition: color .2s; }
+.cd__h h3 button::after { content: ''; position: absolute; inset: -.625rem 0; }
+@media (hover: hover) { .cd__h h3 button:hover { color: var(--ink-3); } }
+/* значок закладки стоит ровно по краю фото */
+.cd .hrt { position: absolute; right: -.9375rem; top: -.625rem; }
+.hrt[aria-pressed=true] { color: var(--ink); }
+.cd .fx { margin-top: .75rem; }
+/* подрядчик просит доплату */
+.cd__s { margin-top: 1.25rem; font-size: 1rem; line-height: 1.35; font-weight: 500; text-wrap: balance; }
+.cd__p { margin-top: 1.125rem; line-height: 1.4; }
+.cd__p b { margin-right: .25rem; font-size: 1.1875rem; font-weight: 500; letter-spacing: -.02em; }
+.cd__p small { display: inline-block; font-size: .9375rem; color: var(--ink-2); }
+/* две кнопки в одну строку, каждая по своему слову, так же в списке и в сравнении */
+.two { container: two / inline-size; display: flex; gap: .5rem; }
+.two .btn { flex: 0 1 auto; min-width: 0; height: 2.75rem; padding: 0 1.25rem; font-size: 1rem; }
+.two .btn svg, .two .spin { flex: none; margin: 0 -.125rem 0 -.25rem; }
+@container two (max-width: 23.75rem) { .two .btn { padding: 0 1rem; font-size: .9375rem; } }
+/* рядом не помещаются: от статуса остаётся одно слово, потом у́же поля */
+@container two (max-width: 21.875rem) { .two .is-wait { padding: 0 .875rem; } }
+@container two (max-width: 21.375rem) { .two .is-wait span span { display: none; } }
+@container two (max-width: 18.75rem) { .two .btn { padding: 0 .75rem; } }
+@container two (max-width: 17.25rem) { .two .btn { padding: 0 .5625rem; } }
+/* ждём ответа: спокойный статус, а не следующий шаг */
+.btn.is-wait { background: var(--soft); color: var(--ink-2); }
+@media (hover: hover) { .btn.is-wait:hover { background: var(--soft-2); } }
+.cd__d:not(:empty) { margin-top: .5rem; }
+.cd__a { margin-top: 1rem; }
+.cd__d:not(:empty) + .cd__a { margin-top: .875rem; }
+/* занят: стоит в конце ряда, фото приглушено, слова читаются */
+.cd__ph img { transition: opacity .3s; }
+.cd.is-no .cd__ph img { opacity: .5; }
+.cd.is-no :is(.cd__h, .fx, .cd__p) { color: var(--ink-2); }
+.cd.is-new { animation: rise .5s var(--ease) both; }
+/* от карточки у края окна видно только фото */
+.rw__s > * > :not(.cd__ph):not(.mr__p) { transition: opacity .25s; }
+.rw__s > .is-cut > :not(.cd__ph):not(.mr__p), .rw__s > .is-cut .cr { opacity: 0; pointer-events: none; }
+/* ---------- конец ряда: подобрать ещё ---------- */
+.mr { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; min-width: 0; text-align: left; scroll-snap-align: start; }
+.mr__p { display: grid; align-items: center; aspect-ratio: 3 / 2; border-radius: 1.5rem; background: var(--soft); transition: background .2s; }
+.rw--s .mr__p { aspect-ratio: 5 / 4; }
+.mr__p i { position: relative; left: calc(50% - 2rem); display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: #fff; transition: background .2s, color .2s, left .5s var(--ease); }
+/* пока плитка выглядывает из-за края окна, кружок стоит у её начала и виден целиком */
+.mr.is-cut .mr__p i { left: 1.125rem; }
+/* подпись стоит сразу под названием, даже если у соседней карточки оно в две строки */
+.mr__t { display: grid; grid-row: span 5; align-self: start; margin-top: 1rem; }
+.mr b { font-size: 1.25rem; line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+.mr small { margin-top: .25rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); transition: opacity .2s; }
+@media (hover: hover) { button.mr:hover .mr__p { background: var(--soft-2); } button.mr:not(.is-busy):hover .mr__p i { background: var(--ink); color: #fff; } }
+button.mr:focus-visible { border-radius: 1.5rem; }
+.mr--nil .mr__p i { color: var(--ink-3); }
+[data-act="more"].is-busy small { opacity: 0; }
+.spin { display: block; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--soft-3); border-top-color: var(--ink); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+/* маленькое кольцо рядом со словами: ждём ответа */
+.spin--s { display: inline-block; flex: none; width: 1rem; height: 1rem; vertical-align: -.1875rem; border-color: rgba(17, 17, 22, .16); border-top-color: var(--ink); }
+.rw.rw--o .rw__s { --w: 20.25rem; grid-template-rows: auto auto 1fr auto auto auto; }
+.rw.rw--o:not([data-k="venue"]):not([data-k="catering"]):not([data-k="decor"]) :is(.cd__ph, .mr__p) { aspect-ratio: 5 / 4; }
+
+/* ---------- планшет и телефон ---------- */
+@media (max-width: 1099.98px), (max-width: 1240px) and (hover: none), (max-width: 1240px) and (pointer: coarse) {
+  .sm__t { gap: 1.5rem; }
+  .sm__n { display: block; }
+  .sm__n p { margin-top: .375rem; }
+  .sm[data-m=l] .sm__n p { font-size: 1rem; }
+  .sm__l { column-gap: 3rem; }
+  .lv button { padding: .5625rem .25rem .625rem; }
+}
+@media (max-width: 1099px) {
+  .fab { display: none; }
+  .chat__top { padding: 0 .5rem 0 1.25rem; }
+  .chat__top [data-act="chatFull"] { display: none; }
+  .is-wide .cw { max-width: none; }
+  .mb__go { flex-direction: column; gap: 0; }
+  .mb__go span { line-height: 1.3; }
+  .mb__go small { display: none; font-size: .875rem; line-height: 1.3; font-weight: 400; color: rgba(255, 255, 255, .74); }
+  .rw__s { --w: max(20.25rem, (100vw - var(--out) - 10.625rem) / 2); }
+}
+@media (max-width: 940px) {
+  /* имя, раздел, ответ и сумма друг под другом, «Изменить» напротив суммы */
+  .sm__l { align-items: start; }
+  .sm__l li { display: grid; }
+  .sm__i, .sm__r { grid-area: 1 / 1; min-width: 0; }
+  .sm__i { align-items: flex-start; gap: .875rem; }
+  .sm__i img { width: 4rem; height: 4rem; margin-top: .125rem; border-radius: 1.125rem; }
+  .sm__i > span { padding-bottom: 1.5rem; }
+  .sm__i small i { display: block; }
+  .sm__i small i::before { content: none; }
+  .sm__i small i::first-letter { text-transform: uppercase; }
+  .sm__r { align-self: end; display: flex; align-items: baseline; justify-content: space-between; margin-left: 4.875rem; pointer-events: none; }
+  .sm__r .lnk { pointer-events: auto; }
+}
+@media (max-width: 760px) {
+  .pg--g { padding-bottom: 8rem; }
+  .ph--g { margin-top: .875rem; gap: .75rem; }
+  .pg--g .sm__e { position: relative; }
+  .pg--g .sm__e::after { content: ''; position: absolute; inset: -.6875rem -.625rem; }
+  .ph--g h1 { font-size: 2.125rem; line-height: 1.1; letter-spacing: -.04em; }
+  .ph--g .ph__l { display: none; }
+  .ph--g .ph__a .btn { width: 2.75rem; padding: 0; }
+  /* ответы в один ряд до края экрана, он листается пальцем: гости, город и дата видны сразу */
+  .tgs { flex-wrap: nowrap; margin: .8125rem calc(-1 * var(--pad)) -.3125rem; padding: .3125rem var(--pad); scroll-padding: 0 var(--pad); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .tgs::-webkit-scrollbar { display: none; }
+  .tgs > * { flex: none; }
+  /* край растворяется уже, чем у фото: виден кусочек следующего ответа */
+  .tgs.fade-r.has-r { --fr: 1.5rem; }
+  .tg { padding: 0 .875rem; }
+  .tgs .lnk { margin-left: .375rem; }
+  .sm { margin-top: 1.5rem; padding: 1.375rem 1.25rem 1.125rem; border-radius: 1.625rem; }
+  .sm:has(.sm__g) { display: flex; flex-direction: column; }
+  .sm__t { display: contents; }
+  .sm__n > b { font-size: 2.5rem; }
+  .sm__n p { margin-top: .375rem; font-size: 1rem; }
+  .lv { margin-top: 1.25rem; border-radius: 1.375rem; }
+  .lv button { padding: .5rem .25rem .5625rem; border-radius: 1.125rem; }
+  .lv span, .lv small { font-size: .9375rem; }
+  .sm__v { margin-top: 1.5rem; padding: 0; }
+  .sm__b { height: 1.25rem; }
+  .sm__b i { min-width: .375rem; margin-left: .1875rem; }
+  .sm__b [data-e^=a] { border-top-left-radius: .4375rem; border-bottom-left-radius: .4375rem; }
+  .sm__b [data-e$=b] { border-top-right-radius: .4375rem; border-bottom-right-radius: .4375rem; }
+  .sm__k { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem 1rem; margin-top: 1.125rem; }
+  .sm__k > * { min-width: 0; margin: 0; }
+  .sm__k button { position: relative; align-self: auto; min-height: 2.875rem; padding-left: 1.25rem; }
+  .sm__k [data-e=z] { display: none; }
+  .sm__k .sm__cap { width: auto; }
+  /* длинное название своего расхода занимает две строки */
+  .sm__k span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; white-space: normal; }
+  .sm__k button::before { content: ''; position: absolute; left: 0; top: .3125rem; width: .6875rem; height: .6875rem; border-radius: .25rem; background: var(--c); box-shadow: inset 0 0 0 1px rgba(17, 17, 22, .06); }
+  .sm__k b { margin-top: 0; font-size: 1.0625rem; }
+  .sm__c > div { padding: 1.875rem 0 .375rem; }
+  .sm__h { font-size: 1.1875rem; }
+  .sm__l { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+  .rws { gap: 3.5rem; margin-top: 3rem; }
+  .sm + .ags { margin-top: 3rem; }
+  .ags + .rws { margin-top: 4.5rem; }
+  .rw__h h2, .ags h2 { font-size: 1.625rem; }
+  /* название и «Смотреть все», под ними переключатель и «Не нужно» */
+  .rw__h { flex-wrap: wrap; column-gap: .75rem; row-gap: .25rem; }
+  .rw__h h2 { flex: 1 1 calc(100% - 9.375rem); }
+  .rw__a { display: contents; }
+  .rw__a .btn { order: 1; padding: 0 1rem; }
+  .rw__f { order: 2; flex: 1 0 auto; margin-left: 0; }
+  .rw__f button { padding: 0 .875rem; }
+  .rw__a .lnk { order: 3; margin-left: auto; font-size: .9375rem; }
+  .rw__n { display: none; }
+  .rw__s, .rw.rw--o .rw__s { --w: min(20.625rem, 84vw); }
+  .rw__s { column-gap: .875rem; margin-left: calc(-1 * var(--pad)); margin-top: .375rem; padding-left: var(--pad); scroll-padding-left: var(--pad); scroll-snap-type: x mandatory; }
+  .cd__h h3, .ag h3, .mr b { font-size: 1.125rem; }
+  .cd__ph, .mr__p { border-radius: 1.25rem; }
+  .cd__h, .mr__t { margin-top: .875rem; }
+  .cd__p b { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cr, .cr::before, .cr::after, .cd__ph img, .rd::before, .rd::after, .fab, .lv button, .sm__b i, .sm__k > *, .sm__l li, .mr__p i { transition: none; } .cd.is-new, .rw__s.is-in > * { animation: none; } }
+/* список пуст */
+.nil { display: grid; justify-items: start; gap: 1.75rem; max-width: 35rem; margin-top: 1.25rem; }
+.nil p { font-size: 1.125rem; line-height: 1.5; color: var(--ink-2); }

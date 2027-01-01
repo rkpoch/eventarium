@@ -1,0 +1,158 @@
+/* агентства: блок на странице проекта, страница агентства, кейс */
+
+/* ---------- блок на странице проекта ---------- */
+.ags { margin-top: 8rem; }
+.ags > header h2 { font-size: 3.25rem; line-height: 1.05; letter-spacing: -.045em; }
+.ag { margin-top: 4.25rem; }
+.ags__u { display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; margin-top: 2.75rem; font-size: 1rem; font-weight: 500; transition: color .2s; }
+.ags__u svg { translate: 0 -.125rem; }
+.ags__u:hover { color: var(--ink-3); }
+.ags > header + .ag { margin-top: 3.5rem; }
+.ag__h { display: flex; align-items: flex-end; gap: 1.75rem; }
+.ag__i { flex: 1; min-width: 0; }
+.ag h3 { font-size: 1.875rem; line-height: 1.15; font-weight: 500; letter-spacing: -.032em; }
+.ag__i > p:not(.agf) { margin-top: .5rem; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2); }
+.agf { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.375rem; margin-top: .625rem; font-size: 1rem; line-height: 1.45; }
+.agf span:first-child { display: inline-flex; align-items: center; gap: .375rem; margin-left: -.125rem; }
+.ag__s { display: grid; align-content: center; height: 3rem; text-align: right; white-space: nowrap; }
+.ag__s b { font-size: 1.375rem; line-height: 1.2; font-weight: 500; letter-spacing: -.028em; }
+.ag__s span { font-size: .9375rem; line-height: 1.4; color: var(--ink-3); }
+.ag .rw__n { align-items: center; height: 3rem; margin-left: -.5rem; }
+
+/* первый кейс виден целиком, рядом большая часть второго; агентство с подписью под фото помещается на экран */
+.ag .rw__s { --w: clamp(33.75rem, (100vw - var(--out) - 1.25rem) / 1.85, 47.5rem); grid-template-rows: auto; margin: 1.5rem calc(-1 * var(--out)) 0; padding: 0 var(--out); scroll-padding-left: var(--out); }
+.cs { min-width: 0; margin: 0; cursor: pointer; scroll-snap-align: start; }
+.cs__p { aspect-ratio: 17 / 10; border-radius: 1.5rem; cursor: pointer; }
+.cs[style] .film__s img:first-child { object-position: var(--at); }
+.cs figcaption { margin-top: 1rem; }
+.cs b { display: block; font-size: 1.25rem; line-height: 1.3; font-weight: 500; letter-spacing: -.02em; }
+.cs figcaption span { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.ag .cs__p { aspect-ratio: 16 / 10; }
+/* от кейса у края окна видно фото; подпись есть, когда в кадре больше половины */
+.ag .rw__s > .is-cut > .film { opacity: 1; pointer-events: auto; }
+/* трекпад над фото двигает ряд кейсов, как и над подписью */
+.ag .film__s { overscroll-behavior-x: auto; }
+
+@media (max-width: 1099px) {
+  .ags { margin-top: 6.5rem; }
+}
+@media (max-width: 760px) {
+  .ags { margin-top: 5.5rem; }
+  .ags > header h2 { font-size: 2.125rem; line-height: 1.1; letter-spacing: -.04em; }
+  .ags > header + .ag { margin-top: 2.5rem; }
+  /* название, кейсы на ширину экрана, под ними сумма и «Подробнее» */
+  .ag { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; margin-top: 3.5rem; }
+  .ag__h { display: contents; }
+  .ag__i, .ag .rw__s { grid-column: 1 / -1; }
+  .ag h3 { font-size: 1.625rem; }
+  .ag__i > p:not(.agf) { font-size: 1rem; }
+  .agf { column-gap: 1.125rem; font-size: .9375rem; }
+  .ag .rw__s { --w: calc(100vw - 3.5rem); grid-row: 2; margin-top: 1.125rem; }
+  .ag .cs__p { aspect-ratio: 1; }
+  .ag__s { grid-row: 3; margin-top: 1.25rem; text-align: left; }
+  .ag .btn { grid-row: 3; margin-top: 1.25rem; }
+  .cs__p { border-radius: 1.25rem; }
+  .cs figcaption { margin-top: .875rem; }
+  .cs b { font-size: 1.125rem; }
+}
+/* в ряду палец листает кейсы, а не фото внутри: остальные фото на странице кейса */
+@media (hover: none) { .ag .film__s { overflow: hidden; } .ag .film__i { display: none; } }
+
+/* ---------- страница агентства и страница кейса: слева рассказ и фото, справа карточка с одним действием ---------- */
+.agt h1 { font-size: 3.25rem; line-height: 1.05; font-weight: 500; letter-spacing: -.045em; text-wrap: balance; }
+.agt p { margin-top: .875rem; font-size: 1.125rem; line-height: 1.45; color: var(--ink-2); }
+.agt .agf { color: var(--ink); }
+.agp { display: grid; grid-template-columns: minmax(0, 1fr) var(--chat); gap: 4.5rem var(--gap); align-items: start; margin-top: 2.25rem; }
+.agp__w { display: grid; gap: 3.25rem; }
+.agp__w .cs__p, .agn .cs__p { border-radius: 1.75rem; }
+.agp__m { display: grid; gap: 4.5rem; }
+.agp h2, .agn h2 { font-size: 1.875rem; line-height: 1.15; font-weight: 500; letter-spacing: -.032em; }
+
+.agb { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--ch) + 1.25rem); padding: 1.75rem; border-radius: 1.75rem; background: var(--soft); }
+.agb__s b { display: block; font-size: 2.125rem; line-height: 1.1; font-weight: 500; letter-spacing: -.04em; }
+.agb__s span { display: block; margin-top: .25rem; font-size: 1rem; color: var(--ink-2); }
+.agb__d { display: grid; gap: .5rem; margin-top: 1.25rem; font-size: 1rem; line-height: 1.4; }
+.agb__d div { display: flex; justify-content: space-between; gap: 1rem; }
+.agb__d dt { color: var(--ink-2); }
+.agb__d dd { white-space: nowrap; }
+.agb__go { margin-top: 1.5rem; }
+.agb__ok { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: .125rem .625rem; margin-top: 1.5rem; font-size: 1rem; line-height: 1.45; }
+.agb__ok svg { margin: 1px 0 0 -.125rem; }
+.agb__ok b { font-weight: 500; }
+.agb__ok span { grid-column: 2; color: var(--ink-2); }
+/* агентство выбрано: отметка и «Изменить» на месте кнопки */
+.agb__on { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.agb__on .it__on { padding-left: 0; }
+.sm [data-p=agency] { --c: #36189C; }
+.ag__b { display: flex; gap: .5rem; }
+.agb__c { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--soft-3); }
+.agb__c .btn { margin-top: 1.125rem; }
+/* звонок здесь внутри карточки: встаёт по её краям, как строки суммы */
+.agb .mc__c { margin: .375rem 0 -.875rem; padding: 0; background: none; transition: color .2s; }
+@media (hover: hover) { .agb .mc__c:hover { color: var(--ink-2); } }
+.agb__m { margin-top: .625rem; padding: .875rem 1.125rem; border-radius: .375rem 1.25rem 1.25rem 1.25rem; background: #fff; font-size: 1rem; line-height: 1.5; }
+.agb > .lnk { display: flex; justify-content: center; min-height: 2.75rem; margin: .5rem 0 -.875rem; }
+
+.agm { display: flex; align-items: center; gap: 1rem; }
+.agm > div { min-width: 0; }
+.agm b { display: block; font-size: 1.125rem; line-height: 1.3; font-weight: 500; letter-spacing: -.016em; }
+.agm small { display: block; margin-top: .125rem; font-size: 1rem; line-height: 1.35; color: var(--ink-2); }
+.agb .av { background: #fff; }
+
+.agd { display: grid; gap: 1.375rem; margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.5; }
+.agd div { display: grid; grid-template-columns: 13.75rem minmax(0, 1fr); gap: 2rem; }
+.agd dt { font-weight: 500; letter-spacing: -.016em; }
+.agd dd { color: var(--ink-2); }
+.agk { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin-top: 1.5rem; }
+.agq, .agq blockquote { margin: 0; }
+.agq blockquote { font-size: 1.75rem; line-height: 1.35; letter-spacing: -.025em; text-wrap: pretty; }
+.agq figcaption { margin-top: 1rem; font-size: 1.0625rem; color: var(--ink-2); }
+
+/* ---------- кейс ---------- */
+.agh { display: block; width: 100%; aspect-ratio: 2 / 1; margin-top: 2rem; border-radius: 1.75rem; overflow: hidden; background: var(--soft-2); cursor: zoom-in; }
+.agh img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 30%); }
+.agp--c { margin-top: 3.5rem; }
+.agp--c .agp__m { gap: 3.5rem; }
+.agp--c .agb { grid-row: 1; }
+.agx { font-size: 1.375rem; line-height: 1.5; letter-spacing: -.018em; text-wrap: pretty; }
+.agg { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+.agg button { display: block; aspect-ratio: 4 / 3; border-radius: 1.5rem; overflow: hidden; background: var(--soft-2); cursor: zoom-in; }
+.agg .is-w { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.agg img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
+.agn { margin-top: 6.5rem; }
+.agn .cs { margin-top: 1.5rem; }
+.agn .cs__p { aspect-ratio: 2 / 1; }
+
+@media (max-width: 1169.6px), (max-width: 1360px) and (hover: none), (max-width: 1360px) and (pointer: coarse) { .agb { padding: 1.5rem; } .agd div { grid-template-columns: 11.875rem minmax(0, 1fr); gap: 1.5rem; } }
+@media (max-width: 1099px) {
+  .agp { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .agb, .agp--c .agb { grid-column: auto; grid-row: auto; position: static; }
+  /* главное действие стоит внизу экрана, сумма с агентством прямо на кнопке */
+  .agb__go, .agb__on { display: none; }
+  .mb__go[data-act="agAsk"] small, .mb__go[data-act="agTake"] small { display: block; }
+}
+@media (max-width: 760px) {
+  .agt h1 { font-size: 2.125rem; line-height: 1.1; letter-spacing: -.04em; }
+  .agt p { margin-top: .75rem; font-size: 1rem; }
+  .agp { gap: 3.25rem; margin-top: 1.5rem; }
+  .agp__w { gap: 2rem; }
+  .agp__w .cs__p, .agn .cs__p { aspect-ratio: 1; border-radius: 1.25rem; }
+  .agp__m { gap: 3.25rem; }
+  .agp h2, .agn h2 { font-size: 1.625rem; }
+  .agb { padding: 1.375rem 1.25rem; border-radius: 1.5rem; }
+  .agb__s b { font-size: 1.875rem; }
+  .agd { gap: 1.125rem; margin-top: 1.125rem; font-size: 1rem; }
+  .agd div { grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+  .agk { display: grid; gap: 1.125rem; margin-top: 1.125rem; }
+  .agq blockquote { font-size: 1.375rem; line-height: 1.4; }
+  .agq figcaption { margin-top: .75rem; font-size: 1rem; }
+  .agh { aspect-ratio: 1; margin-top: 1.375rem; border-radius: 1.25rem; }
+  .agp--c { margin-top: 1.75rem; }
+  .agp--c .agp__m { gap: 2.25rem; }
+  .agx { font-size: 1.125rem; }
+  .agg { gap: .5rem; }
+  .agg button { aspect-ratio: 1; border-radius: 1.125rem; }
+  .agg .is-w { aspect-ratio: 4 / 3; }
+  .agn { margin-top: 4rem; }
+  .agn .cs { margin-top: 1.125rem; }
+}

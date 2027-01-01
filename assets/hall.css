@@ -1,0 +1,101 @@
+/* Схема зала: зал в объёме, в нём двигают столы (#plan/hall) */
+.cab .pg.pg--hall { max-width: none !important; }
+
+.hl { position: relative; margin-top: 1.25rem; }
+.hl__n { font-size: 1.0625rem; font-weight: 600; line-height: 1.5rem; }
+.hl__n:empty, .hl__g:empty { display: none; }
+.hl__f { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* схема сверху: когда объём рисовать нечем */
+.hl__s { display: block; margin-inline: auto; overflow: visible; font-family: inherit; font-weight: 500; -webkit-user-select: none; user-select: none; }
+.hl__s text { pointer-events: none; }
+.hl__t { cursor: grab; touch-action: none; outline: none; transition: transform .26s var(--ease); }
+.hl__b { transition: transform .2s var(--ease); }
+.hl__o { transition: stroke-width .15s; }
+.hl__gh { pointer-events: none; }
+.hl__t.is-up { cursor: grabbing; transition: none; }
+.hl__t.is-up .hl__b { transform: scale(1.045); }
+.hl__t.is-on .hl__o, .hl__t:focus-visible .hl__o { stroke-width: 2.75; }
+@media (hover: hover) { .hl__top:not(.is-drag) .hl__t:hover .hl__o { stroke-width: 2.25; } .hl__top:not(.is-drag) .hl__t.is-on:hover .hl__o { stroke-width: 2.75; } }
+.hl__top.is-drag { cursor: grabbing; }
+.hl__t.is-new .hl__b { animation: hlIn .28s var(--ease) both; }
+@keyframes hlIn { from { opacity: 0; transform: scale(.82); } }
+
+/* зал в объёме */
+.hl__vol { position: relative; overflow: hidden; border-radius: 1.75rem; background: var(--soft); outline: none; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hl__cv { position: absolute; inset: 0; width: 100%; height: 100%; animation: fade .35s ease both; }
+.hl__vol.is-spin { cursor: grab; touch-action: none; }
+.hl__vol.is-over { cursor: grab; }
+.hl__vol.is-drag, .hl__vol.is-drag *, .hl__vol.is-turn, .hl__vol.is-turn .hl__tag { cursor: grabbing; }
+
+/* имена и номера столов */
+.hl__tags { position: absolute; inset: 0; pointer-events: none; }
+.hl__tag { position: absolute; top: 0; left: 0; min-width: 1.75rem; height: 1.75rem; padding: 0 .5625rem; border-radius: .875rem; background: #fff; box-shadow: 0 2px .5rem #11111624; color: var(--ink); font-size: .875rem; font-weight: 600; line-height: 1.75rem; font-variant-numeric: tabular-nums; pointer-events: auto; cursor: inherit; transition: background .15s, color .15s, opacity .15s; will-change: transform; }
+.hl__tag::after { content: ""; position: absolute; inset: -.625rem; }
+.hl__tag span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl__tag.is-low { opacity: 0; pointer-events: none; }
+.hl__tag.is-over, .hl__tag.is-on, .hl__tag.is-up, .hl__tag:focus-visible { z-index: 1; max-width: none !important; background: var(--ink); color: #fff; opacity: 1; }
+.hl__tag:focus-visible { outline: 2px solid var(--ink); outline-offset: .125rem; }
+.hl__vol.is-spin .hl__tag.is-low { opacity: 0; }
+
+/* вращение */
+.hl__r { position: absolute; z-index: 2; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: #fff; box-shadow: 0 2px .625rem #1111161f; color: var(--ink); transition: background .2s, color .2s; }
+.hl__r[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.hl__r:focus-visible { outline: 2px solid var(--ink); outline-offset: .1875rem; }
+@media (hover: hover) { .hl__r[aria-pressed="false"]:hover { background: var(--soft-2); } }
+
+/* панель стола */
+.hl__p { position: absolute; z-index: 3; width: 14.75rem; padding: .5rem; border-radius: 1.25rem; background: #fff; box-shadow: var(--shadow-pop); animation: fade .14s ease both; }
+.hl__i { display: flex; align-items: center; height: 2.75rem; padding: 0 .75rem; border-radius: .8125rem; transition: background .2s; }
+.hl__i input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 1.0625rem; font-weight: 600; color: var(--ink); outline: none; }
+.hl__i input::placeholder { color: var(--ink); opacity: 1; }
+.hl__i:focus-within { background: var(--soft); }
+.hl__i:focus-within input::placeholder { color: var(--ink-4); }
+.hl__i svg { flex: none; color: var(--ink-3); }
+.hl__q { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; margin: .25rem 0; border-radius: 1.375rem; background: var(--soft); }
+.hl__q button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; transition: background .2s; }
+.hl__q button[disabled] { color: var(--ink-4); pointer-events: none; }
+.hl__q button:focus-visible { background: var(--soft-2); }
+.hl__q output { font-size: 1rem; font-weight: 500; font-variant-numeric: tabular-nums; text-align: center; }
+.hl__a { display: flex; gap: .25rem; }
+.hl__a button { flex: 1; min-height: 2.75rem; padding: 0 .75rem; border-radius: .8125rem; font-size: .9375rem; text-align: center; transition: background .2s; }
+.hl__a button:focus-visible { background: var(--soft); }
+.hl__i + .hl__a button { text-align: left; }
+@media (hover: hover) { .hl__a button:hover, .hl__i:hover { background: var(--soft); } .hl__q button:hover { background: var(--soft-2); } }
+
+/* компьютер: зал во всю панель, строка о местах и кнопки поверх него по углам */
+@media (min-width: 1100px) {
+  .cab .pg.pg--hall { padding-bottom: 1.5rem; }
+  .hl { height: clamp(35rem, 100vh - var(--ch) - 7.625rem, 53.75rem); border-radius: 1.75rem; background: var(--soft); }
+  .hl__vol { position: absolute; inset: 0; }
+  .hl__n { position: absolute; z-index: 1; top: 1.5rem; left: 1.75rem; line-height: 3rem; pointer-events: none; }
+  .hl__g { position: absolute; z-index: 2; top: 1.5rem; right: 1.75rem; }
+  .hl__f { position: absolute; z-index: 1; bottom: 1.5rem; left: 1.75rem; pointer-events: none; }
+  .hl__f button { pointer-events: auto; }
+  .hl__r { right: 1.75rem; bottom: 1.5rem; width: 3.5rem; height: 3.5rem; }
+  .hl__top { position: absolute; inset: 5.5rem 1.75rem 5.25rem; display: grid; place-items: center; min-height: 0; }
+}
+@media (max-width: 1099.98px) {
+  .hl__n { margin-bottom: .875rem; }
+  .hl__f { margin-top: 1.25rem; }
+  .hl__f .btn--white { padding-inline: clamp(.625rem, 10.5vw - 1.75rem, 1.25rem); background: var(--soft); }
+  .hl__g { display: none; }
+  .hl__vol { height: max(23.75rem, calc(100svh - var(--ch) - 16.375rem)); border-radius: 1.5rem; }
+  .hl__tag { font-size: .9375rem; }
+}
+
+/* схема в поле, в сообщении и во весь экран */
+.hl__at { grid-area: 1 / 1 / 2 / -1; justify-self: start; width: auto; height: 8.25rem; margin: .375rem .375rem .25rem; padding: .25rem; border-radius: 1.125rem; background: #fff; cursor: zoom-in; }
+.hl__fm > textarea, .hl__fm > button { grid-row: 2; }
+.hl__fm > .cin__s { display: grid; }
+.hl__fm.is-tall > textarea { grid-area: 2 / 1 / 3 / -1; }
+.hl__fm.is-tall > button { grid-row: 3; }
+.tm .mph img { cursor: zoom-in; }
+/* фотографии человека всегда jpeg, схема нет: её показываем целиком */
+.tm .mph img:not([src^="data:image/jpeg"]) { width: auto; height: 18.75rem; max-width: 100%; object-fit: contain; }
+.mc .tm .mph img:not([src^="data:image/jpeg"]) { height: 13.75rem; }
+.hl__z { position: fixed; inset: 0; z-index: 125; display: grid; place-items: center; padding: 2rem; background: #F6F6F6; cursor: zoom-out; animation: fade .16s ease both; }
+.hl__z img { max-width: 100%; max-height: calc(100vh - 4rem); object-fit: contain; }
+.hl__z .icon-btn { position: absolute; top: 1.25rem; right: 1.75rem; width: 3rem; height: 3rem; background: #fff; }
+@media (max-width: 760px) { .hl__z { padding: 4.25rem .5rem 1.5rem; } .hl__z img { max-height: calc(100svh - 5.75rem); } .hl__z .icon-btn { top: .75rem; right: .75rem; } }
+@media (prefers-reduced-motion: reduce) { .hl__t, .hl__b, .hl__tag { transition: none; } }

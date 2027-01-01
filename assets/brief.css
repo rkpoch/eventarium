@@ -1,0 +1,329 @@
+/* Ивентариум: опросник и вход */
+.quiz { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #F8F5F8; }
+.quiz__bg { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 80% at 100% 0, #E2E0F1, transparent 70%), radial-gradient(80% 70% at 0 100%, #FFF4EC, transparent 70%), linear-gradient(180deg, #EEE7F6, #FBEDF2 58%, #FCF2F2); }
+.quiz__top { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--head); padding: 0 var(--pad); }
+.quiz__top .logo { justify-self: start; }
+.quiz__n { justify-self: end; font-size: 1rem; white-space: nowrap; color: var(--ink-2); }
+.qbar { display: flex; gap: .375rem; }
+.qbar i { position: relative; width: 2.25rem; height: .25rem; border-radius: .25rem; overflow: hidden; background: rgba(17, 17, 22, .13); }
+.qbar i::after { content: ''; position: absolute; inset: 0; border-radius: .25rem; background: var(--ink); transform: scaleX(var(--f, 0)); transform-origin: 0 50%; }
+.quiz__sc { --up: 1.75rem; --dn: 2.75rem; position: relative; z-index: 1; overflow-y: auto; overscroll-behavior: contain; }
+.quiz--wide .quiz__sc { --up: 3.25rem; --dn: 8.125rem; scroll-padding: 3.25rem 0 8.125rem; }
+/* край прокрутки тает по сглаженной кривой. --pt и --pb: сколько осталось до начала и до конца, у самого края растворение укорачивается вместе с остатком и ничего не прячет */
+.quiz__sc.is-more, .quiz__sc.is-past {
+  --t: min(var(--up), var(--pt, 0px)); --b: min(var(--dn), var(--pb, 0px));
+  --m: linear-gradient(transparent, rgb(0 0 0 / .025) calc(var(--t) * .1), rgb(0 0 0 / .095) calc(var(--t) * .2), rgb(0 0 0 / .345) calc(var(--t) * .4), rgb(0 0 0 / .655) calc(var(--t) * .6), rgb(0 0 0 / .905) calc(var(--t) * .8), rgb(0 0 0 / .975) calc(var(--t) * .9), #000 var(--t),
+    #000 calc(100% - var(--b)), rgb(0 0 0 / .975) calc(100% - var(--b) * .9), rgb(0 0 0 / .905) calc(100% - var(--b) * .8), rgb(0 0 0 / .655) calc(100% - var(--b) * .6), rgb(0 0 0 / .345) calc(100% - var(--b) * .4), rgb(0 0 0 / .095) calc(100% - var(--b) * .2), rgb(0 0 0 / .025) calc(100% - var(--b) * .1), transparent);
+  -webkit-mask-image: var(--m); mask-image: var(--m);
+}
+.quiz__in { display: block; width: min(47.5rem, 100% - 2 * var(--pad)); margin: 0 auto; padding: clamp(1rem, 4.6vh, 3.5rem) 0 2rem; }
+.quiz__f { position: relative; z-index: 2; }
+.quiz__fi { display: flex; align-items: center; gap: 1.5rem; width: min(47.5rem, 100% - 2 * var(--pad)); min-height: 6rem; margin: 0 auto; padding: .5rem 0 1.5rem; }
+.quiz__fi:empty { display: none; }
+
+/* запрос человека: его сообщение стоит справа, под ним «Изменить» */
+.said { display: grid; justify-items: end; margin-bottom: clamp(1.25rem, 3.6vh, 2.25rem); }
+.said p { max-width: 37.5rem; padding: .875rem 1.25rem; border-radius: 1.375rem 1.375rem .375rem 1.375rem; background: #fff; font-size: 1rem; line-height: 1.45; }
+.said .lnk { display: inline-flex; align-items: center; gap: .375rem; min-height: 2rem; margin: .25rem .25rem 0 0; font-size: .9375rem; }
+
+/* подбор: крупно проценты, вокруг них кольцом идут фото. --u — единица размера: всё кольцо и число растут вместе с экраном. Размер карточки дан у самого зрителя, дальше она только уменьшается, поэтому фото всегда резкие */
+.quiz--match .quiz__sc { position: absolute; inset: 0; overflow: hidden; }
+.quiz--match .quiz__in { width: 100%; height: 100%; padding: 0; }
+.mt { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; padding-top: calc(var(--head) + clamp(.375rem, 2.4vh, 1.75rem)); }
+.mt__h { position: relative; z-index: 2; padding: 0 var(--pad); font-size: 2.5rem; line-height: 1.12; font-weight: 500; letter-spacing: -.035em; text-align: center; text-wrap: balance; transition: opacity .3s; }
+.mt__o { position: relative; isolation: isolate; min-height: 0; container-type: size; }
+.mt__p, .mt__c { --u: min(100cqw / 1180, 100cqh / 600, .0875rem); --y: 42%; position: absolute; left: 50%; }
+.is-tall :is(.mt__p, .mt__c) { --u: min(100cqw / 390, 100cqh / 560, .125rem); --y: 41%; }
+.mt__p { top: calc(var(--y) - 25 * var(--u)); width: calc(210 * var(--u)); aspect-ratio: 4 / 5; overflow: hidden; border-radius: calc(22 * var(--u)); opacity: 0; will-change: transform, opacity; }
+.mt__p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mt__c { top: var(--y); z-index: 500; font-size: calc(184 * var(--u)); line-height: 1; font-weight: 500; letter-spacing: -.06em; font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); will-change: transform; }
+.mt__n i { font-style: normal; font-variant-numeric: proportional-nums; }
+.is-tall .mt__p { top: calc(var(--y) - 10 * var(--u)); width: calc(98 * var(--u)); border-radius: calc(14 * var(--u)); }
+.is-tall .mt__c { font-size: calc(86 * var(--u)); }
+.quiz--match.is-out .mt__h { opacity: 0; }
+
+/* вопрос */
+.ask__t { font-size: 2.5rem; line-height: 1.12; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+.ask__s { margin-top: .75rem; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2); }
+.ask__b { margin-top: 1.75rem; }
+.ask__back { margin-right: auto; font-size: 1rem; min-height: 3rem; }
+.ask__sum { font-size: 1.0625rem; text-align: right; }
+/* одна ширина для «Пропустить», «Дальше» и «Подобрать» */
+.ask__go { min-width: 10.75rem; transition: background .2s, color .2s, opacity .2s, visibility .2s; }
+.ask__go.is-off { opacity: 0; visibility: hidden; }
+
+/* ответы: белые пилюли, при наведении приподнимаются, выбранный — чёрный */
+.anss { display: flex; flex-wrap: wrap; gap: .625rem; }
+.ans { height: 3.5rem; padding: 0 1.625rem; border-radius: 999px; background: #fff; font-size: 1.0625rem; font-weight: 400; letter-spacing: -.01em; white-space: nowrap; transition: background .16s, color .16s, transform .22s var(--ease), box-shadow .22s; }
+@media (hover: hover) { .ans:not(.ans--in):hover { transform: translateY(-.1875rem); box-shadow: 0 .625rem 1.375rem -.625rem rgba(48, 34, 74, .32); } }
+.ans.is-on { background: var(--ink); color: #fff; }
+.ans:focus-visible { border-radius: 999px; }
+.ans--in { width: 12.25rem; border: 0; outline: 0; }
+.ans--in::placeholder { color: var(--ink-3); opacity: 1; }
+.ans--in:focus { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.anss--s .ans { height: 3rem; padding: 0 1.25rem; font-size: 1rem; }
+.anss--one { margin-top: .75rem; }
+
+/* дата: под каждым способом только своё. Точная дата — год с месяцами и месяц с днями на двух равных карточках */
+/* чёрным выделен только способ сверху и сам день. Выбранные месяц и сезон — того же светло-серого, что под курсором, и начертанием 500 */
+.cal { --on: #F6F4FA; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.cal__l, .cal__r, .cal--m { border-radius: 1.75rem; background: #fff; }
+.cal__l, .cal__r { display: flex; flex-direction: column; padding: 1rem 1.25rem 1.25rem; }
+.yr { display: flex; align-items: center; justify-content: space-between; height: 2.75rem; font-size: 1.125rem; }
+.yr b { font-weight: 500; }
+.yr .icon-btn[disabled] { opacity: .25; pointer-events: none; }
+.yr__n svg { transform: rotate(180deg); }
+.cal__ms { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: .5rem; margin-top: .625rem; }
+.cal__s { display: none; }
+.mon { min-height: 2.75rem; padding: 0 .375rem; border-radius: 1rem; font-size: 1rem; text-align: center; transition: background .15s, color .15s; }
+@media (hover: hover) { .mon:hover, .yr .icon-btn:hover { background: var(--on); } }
+.mon.is-on, .sea.is-on { background: var(--on); font-weight: 500; }
+.mon[disabled], .sea[disabled], .day[disabled] { color: var(--ink-4); pointer-events: none; }
+.cal__h { height: 2.75rem; display: flex; align-items: center; gap: .375rem; padding-left: .875rem; font-size: 1.125rem; font-weight: 500; }
+/* пять недель в месяце или шесть, высота карточки одна */
+.cal__g { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: 2rem; grid-auto-rows: 1fr; height: 17rem; margin-top: .375rem; }
+.cal__g i { display: grid; place-items: center; font-style: normal; font-size: .875rem; color: var(--ink-3); }
+.day { position: relative; display: grid; place-items: center; font-size: 1.0625rem; z-index: 0; }
+.day::before { content: ''; position: absolute; z-index: -1; width: 2.5rem; height: 2.5rem; left: 50%; top: 50%; margin: -1.25rem; border-radius: 50%; transition: background .15s; }
+@media (hover: hover) { .day:hover::before { background: var(--on); } }
+.day.is-on { color: #fff; }
+.day.is-on::before { background: var(--ink); }
+/* только месяц или только сезон */
+.cal--m { display: block; padding: 1rem 1.25rem 1.25rem; }
+.cal--m .yr { justify-content: center; gap: .875rem; }
+.cal__mm, .seas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .625rem; }
+.cal__mm .mon, .sea { height: 3.75rem; border-radius: 1.125rem; font-size: 1.0625rem; text-align: center; transition: background .16s, color .16s; }
+@media (hover: hover) { .sea:not(.is-on):hover { background: var(--on); } }
+/* уже выбранное нажимать незачем, поэтому и не приподнимаем */
+.ans.is-on[data-act=qwhen]:hover { transform: none; box-shadow: none; }
+
+
+/* эстетика: стена из фото разной высоты, низ у столбцов общий. Заголовок и кнопка стоят там же, где на остальных вопросах: три столбца равны колонке, на широком экране ещё по одному по бокам */
+@media (min-width: 1400px), (min-width: 1204px) and (hover: hover) and (pointer: fine) { .quiz--wide .ask__b { width: calc(100% * 5 / 3 + .5rem); margin-left: calc(-100% / 3 - .25rem); } }
+.lk, .lk__c { display: flex; gap: .75rem; }
+.lk__c { flex: 1 1 0; min-width: 0; flex-direction: column; }
+.lk__i { position: relative; flex: 1 0 auto; border-radius: 1.125rem; background: #fff; animation: lkIn .5s var(--ease) backwards; animation-delay: calc(min(var(--i), 12) * 30ms); transition: transform .25s var(--ease), box-shadow .25s; }
+.lk__i::before { content: ''; display: block; padding-top: calc(var(--r) * 100%); }
+.lk__i img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) 50%; border-radius: inherit; }
+.lk__v { position: absolute; right: .75rem; top: .75rem; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 50%; background: var(--ink); color: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85); opacity: 0; transform: scale(.5); transition: opacity .16s, transform .24s var(--ease); }
+.lk__i.is-on .lk__v { opacity: 1; transform: none; }
+.lk__i:focus-visible { outline-offset: .25rem; border-radius: 1.125rem; }
+@media (hover: hover) { .lk__i:hover { transform: translateY(-.25rem); box-shadow: 0 1.125rem 2rem -1.125rem rgba(48, 34, 74, .55); } }
+@keyframes lkIn { from { opacity: 0; transform: translateY(.875rem); } }
+
+/* бюджет */
+.bud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.bud__c { display: flex; flex-direction: column; align-items: flex-start; padding: 1.375rem 1.25rem 1.5rem; border-radius: 1.5rem; background: #fff; transition: background .16s, color .16s, transform .22s var(--ease), box-shadow .22s; }
+@media (hover: hover) { .bud__c:hover { transform: translateY(-.1875rem); box-shadow: 0 .875rem 1.75rem -.875rem rgba(48, 34, 74, .32); } }
+.bud__c:focus-visible { border-radius: 1.5rem; }
+.bud__n { display: block; font-size: 1rem; color: var(--ink-2); }
+.bud__r { display: block; margin-top: .375rem; font-size: 1.3125rem; line-height: 1.2; font-weight: 500; letter-spacing: -.025em; white-space: nowrap; }
+.bud__h { display: block; margin-top: .75rem; font-size: .9375rem; line-height: 1.4; color: var(--ink-3); }
+.bud__c.is-on { background: var(--ink); color: #fff; }
+.bud__c.is-on .bud__n, .bud__c.is-on .bud__h { color: rgba(255, 255, 255, .72); }
+.own { margin-top: .75rem; padding: 1.25rem; border-radius: 1.5rem; background: #fff; }
+.own__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.own__l { white-space: nowrap; font-size: 1rem; color: var(--ink-2); }
+.sgm { display: inline-flex; padding: .1875rem; border-radius: 999px; background: var(--soft-2); }
+.sgm button { white-space: nowrap; height: 2.375rem; padding: 0 1.125rem; border-radius: 999px; font-size: .9375rem; transition: background .2s; }
+.sgm button.is-on { background: #fff; }
+@media (pointer: coarse) { .sgm button { position: relative; } .sgm button::after { content: ''; position: absolute; inset: -.1875rem; } }
+.own__f { display: flex; align-items: baseline; gap: .375rem; margin-top: .125rem; font-size: 1.75rem; font-weight: 500; letter-spacing: -.03em; }
+.own__in { width: 7.4ch; min-width: 1ch; padding: 0; border: 0; outline: 0; background: none; }
+@supports (field-sizing: content) { .own__in { width: auto; field-sizing: content; } }
+.own__in::placeholder, .own__in:placeholder-shown + span { color: var(--ink-4); }
+.own__f em { margin-left: .75rem; font-style: normal; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.own__i { margin-top: .375rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+.own__i:empty { display: none; }
+
+/* ползунок: пройденное — чёрное, кружок белый с чёрной обводкой */
+.rng { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.25rem; margin: .5rem 0 0; background: none; outline: 0; cursor: pointer; --p: 50%; }
+/* поле ползунка выше кружка на 8 px: внизу карточки отступ считаем от кружка */
+.rng:has(+ .own__i:empty) { margin-bottom: -.25rem; }
+.rng::-webkit-slider-runnable-track { height: .375rem; border-radius: .375rem; background: linear-gradient(90deg, var(--ink) var(--p), var(--soft-3) var(--p)); }
+.rng::-moz-range-track { height: .375rem; border-radius: .375rem; background: var(--soft-3); }
+.rng::-moz-range-progress { height: .375rem; border-radius: .375rem; background: var(--ink); }
+.rng::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -.6875rem; border-radius: 50%; background: #fff; border: 2px solid var(--ink); box-shadow: 0 .375rem .875rem -.3125rem rgba(17, 17, 22, .45); transition: transform .18s var(--ease); }
+.rng::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff; box-shadow: 0 .375rem .875rem -.3125rem rgba(17, 17, 22, .45); }
+@media (hover: hover) { .rng:hover::-webkit-slider-thumb { transform: scale(1.06); } }
+.rng:active::-webkit-slider-thumb { transform: scale(1.12); }
+.rng:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 .25rem rgba(17, 17, 22, .16); }
+
+/* что ещё важно */
+.inp--w { background: #fff; height: 3.5rem; }
+.wsh { display: grid; grid-template-columns: 9.25rem minmax(0, 1fr); column-gap: 1.25rem; row-gap: 1.375rem; }
+.wsh > h2, .wsh > label { font-size: 1rem; line-height: 3rem; font-weight: 500; }
+.wsh > label { line-height: 3.5rem; }
+
+/* вход */
+.auth { display: grid; gap: .625rem; margin-top: 2rem; }
+.auth__b { position: relative; display: flex; align-items: center; justify-content: center; height: 3.75rem; padding: 0 3.5rem; border-radius: 1.125rem; background: #fff; font-size: 1.0625rem; font-weight: 500; transition: transform .22s var(--ease), box-shadow .22s, opacity .2s; }
+@media (hover: hover) { .auth__b:hover { transform: translateY(-.1875rem); box-shadow: 0 .875rem 1.75rem -.875rem rgba(48, 34, 74, .32); } }
+.auth__b:focus-visible { border-radius: 1.125rem; }
+.auth__b span { position: absolute; left: 1.25rem; top: 50%; width: 1.625rem; height: 1.625rem; margin-top: -.8125rem; display: grid; place-items: center; }
+.auth__b[disabled]:not(.is-busy) { opacity: .45; }
+.auth__b.is-busy span { animation: pulse .6s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .25; } }
+.auth__l { margin-top: 1.125rem; font-size: .9375rem; color: var(--ink-2); text-align: center; }
+.auth__l a { white-space: nowrap; text-decoration: underline; text-underline-offset: .1875rem; }
+/* одна колонка посреди окна. Шаги разной высоты, а заголовок у всех на одном месте */
+.quiz--login .quiz__in, .quiz--login .quiz__fi { width: min(26.25rem, 100% - 2 * var(--pad)); }
+.quiz--login .quiz__in { display: grid; align-items: center; min-height: 100%; padding: 0; }
+.lgn { min-height: 25rem; text-align: center; }
+.lgn .ask__s { margin-top: .75rem; text-wrap: balance; }
+.lgn .fld { text-align: left; }
+.lgn .cod__n { justify-content: center; }
+@media (prefers-reduced-motion: no-preference) { .lgn { animation: rise .5s var(--ease) backwards; } }
+.quiz--login .frm { margin-top: 2rem; }
+.quiz--login .cod { margin-top: .75rem; }
+.quiz--login .inp { height: 3.5rem; background: #fff; }
+.quiz--login .cod__b i { background: #fff; }
+@media (max-width: 760px) {
+  /* сверху и снизу фон растворяется: полоски у края экрана мобильный Safari красит ровным цветом опросника */
+  .quiz__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#F8F5F8, rgba(248, 245, 248, 0) 6.5rem, rgba(248, 245, 248, 0) calc(100% - 6.5rem), #F8F5F8); }
+  .mt__h { font-size: 1.6875rem; line-height: 1.15; }
+  .quiz__top { gap: 1rem; }
+  .quiz__top .logo__word { display: none; }
+  .qbar i { width: 1.25rem; }
+  .quiz__in { padding: .5rem 0 1.5rem; }
+  .quiz--wide .quiz__sc { --dn: 6rem; scroll-padding-bottom: 6rem; }
+  .quiz__fi { min-height: 4.75rem; gap: .875rem; padding: .625rem 0 calc(.75rem + env(safe-area-inset-bottom)); }
+  .quiz__fi .btn { height: 3.25rem; margin-left: auto; padding: 0 1.5rem; font-size: 1rem; }
+  .ask__sum { display: none; }
+  .quiz__fi .ask__go { min-width: 9.25rem; }
+  .ask__t { font-size: 1.6875rem; line-height: 1.15; }
+  .ask__s { font-size: 1rem; margin-top: .625rem; }
+  .ask__b { margin-top: 1.25rem; }
+  .said { margin-bottom: .875rem; }
+  .said p { padding: .75rem 1.125rem; }
+  .said .lnk { position: relative; min-height: 2.25rem; margin-top: 0; }
+  .said .lnk::after { content: ''; position: absolute; inset: -.25rem -.625rem; }
+  .anss { gap: .5rem; }
+  .ans { height: 3.25rem; padding: 0 1.25rem; font-size: 1rem; }
+  .ans--in { width: 10.5rem; }
+  .anss--s .ans { height: 2.875rem; padding: 0 1.0625rem; }
+  .cal { display: block; margin-top: .75rem; }
+  .cal__l { padding: .5rem 0; border-radius: 1.375rem; overflow: hidden; }
+  .cal__l .yr, .cal__ms { display: none; }
+  .cal__s { display: flex; gap: .25rem; padding: 0 .625rem; overflow-x: auto; scrollbar-width: none; }
+  .cal__s::-webkit-scrollbar { display: none; }
+  .cal__s { --l: 0px; --r: 0px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+  .cal__s.is-l { --l: 2.5rem; }
+  .cal__s.is-r { --r: 2.5rem; }
+  .cal__s .mon { flex: none; height: 2.75rem; padding: 0 1rem; }
+  .cal__r { margin-top: .5rem; padding: .625rem .75rem .75rem; border-radius: 1.375rem; }
+  .cal__h { display: none; }
+  .cal__g { height: auto; grid-template-rows: 1.75rem; grid-auto-rows: 2.75rem; margin-top: 0; }
+  .cal--m { padding: .5rem .75rem .75rem; border-radius: 1.375rem; }
+  .cal__mm { grid-template-columns: repeat(3, 1fr); gap: .25rem; margin-top: .25rem; }
+  .seas { grid-template-columns: repeat(2, 1fr); gap: .25rem; margin-top: .25rem; }
+  .cal__mm .mon, .sea { height: 3.25rem; border-radius: 1rem; font-size: 1rem; }
+  .lk, .lk__c { gap: .5rem; }
+  .lk__i { border-radius: 1rem; }
+  .lk__v { right: .625rem; top: .625rem; }
+  .bud { grid-template-columns: 1fr; gap: .5rem; }
+  .bud__c { display: grid; justify-items: start; grid-template-columns: 1fr auto; align-items: baseline; padding: 1rem 1.125rem; border-radius: 1.25rem; }
+  .bud__r { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.125rem; }
+  .bud__n { font-size: 1.0625rem; color: var(--ink); }
+  .bud__c.is-on .bud__n { color: #fff; }
+  .bud__h { display: none; }
+  .ask__b--budget { display: flex; flex-direction: column; margin-bottom: -.5rem; }
+  .ask__b--budget .anss--one { order: 1; margin-top: .5rem; }
+  .ask__b--budget .anss--one .ans { flex: 1; height: 3.5625rem; padding: 0 1.125rem; border-radius: 1.25rem; text-align: left; font-size: 1.0625rem; }
+  .own { order: 2; margin-top: .5rem; padding: 1.125rem; border-radius: 1.25rem; }
+  .own__f { font-size: 1.5625rem; margin-top: .375rem; }
+  .own__f em { font-size: .9375rem; margin-left: .5rem; }
+  .own__i { margin-top: .25rem; font-size: .9375rem; }
+  .wsh { display: block; }
+  .wsh > h2, .wsh > label { display: block; margin: 1.375rem 0 .625rem; line-height: 1.3; }
+  .wsh > h2:first-child { margin-top: 0; }
+  .auth { margin-top: 1.625rem; }
+  .quiz--login .frm { margin-top: 1.25rem; }
+  .quiz--login .frm .btn--block { margin-top: 1rem; }
+  .quiz--login .fld + .fld { margin-top: .75rem; }
+  .quiz--login .cod { margin-top: .5rem; }
+  .auth__b { height: 3.5rem; border-radius: 1rem; font-size: 1rem; }
+  .lgn { min-height: 22.5rem; }
+}
+@media (max-width: 374px) {
+  .auth__b { padding: 0 3rem; }
+  .auth__b span { left: 1rem; }
+}
+/* телефон с панелями браузера */
+@media (max-height: 740px) and (max-width: 760px) {
+  .quiz__top { height: 3.5rem; }
+  .quiz__in { padding-top: .125rem; }
+  .said { margin-bottom: .5rem; }
+  .said p { padding: .625rem 1.125rem; }
+  .ask__b { margin-top: 1rem; }
+  .ans { height: 2.875rem; }
+  .anss--s .ans { height: 2.75rem; }
+  .cal__g { grid-auto-rows: 2.5rem; }
+  .day::before { width: 2.375rem; height: 2.375rem; margin: -1.1875rem; }
+  .quiz__fi { min-height: 4.125rem; padding: .375rem 0 calc(.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* ноутбук: дата и бюджет помещаются целиком, без прокрутки */
+@media (min-width: 761px) and (max-height: 748.2px), (min-width: 761px) and (max-height: 870px) and (min-aspect-ratio: 1470/870), (min-width: 761px) and (max-width: 1099.98px) and (max-height: 870px), (min-width: 761px) and (max-height: 870px) and (hover: none), (min-width: 761px) and (max-height: 870px) and (pointer: coarse) {
+  .quiz__in { padding: .75rem 0 1rem; }
+  .quiz__in:has(> .ask:first-child) { padding-top: clamp(1rem, 50vh - 18.125rem, 2.75rem); }
+  .said { margin-bottom: .875rem; }
+  .said p { padding: .625rem 1.125rem; }
+  .said .lnk { margin-top: .125rem; }
+  .ask__t { font-size: 2.25rem; }
+  .ask__s { margin-top: .5rem; font-size: 1rem; }
+  .ask__b { margin-top: 1.25rem; }
+  .ans { height: 3.125rem; padding: 0 1.5rem; font-size: 1rem; }
+  .cal { margin-top: .75rem; }
+  .cal__l, .cal__r, .cal--m { padding: .625rem 1.125rem .875rem; }
+  .cal__ms { margin-top: .375rem; }
+  .cal__g { grid-template-rows: 1.75rem; height: 16.75rem; margin-top: .125rem; }
+  .day::before { width: 2.375rem; height: 2.375rem; margin: -1.1875rem; }
+  .bud__c { padding: 1.125rem 1.25rem 1.25rem; }
+  .wsh { row-gap: 1rem; }
+  .quiz__fi { min-height: 5.25rem; padding: .375rem 0 1.125rem; }
+}
+@media (min-width: 761px) and (max-height: 645px), (min-width: 761px) and (max-height: 750px) and (min-aspect-ratio: 1470/750), (min-width: 761px) and (max-width: 1099.98px) and (max-height: 750px), (min-width: 761px) and (max-height: 750px) and (hover: none), (min-width: 761px) and (max-height: 750px) and (pointer: coarse) {
+  .mt__h { font-size: 2rem; }
+  .quiz__top { height: 4.25rem; }
+  .quiz__in:has(.said) { padding-top: .25rem; }
+  .said { margin-bottom: .375rem; }
+  .said .lnk { min-height: 1.75rem; }
+  .ask__t { font-size: 2rem; }
+  .ask__b { margin-top: 1rem; }
+  .ans { height: 2.875rem; padding: 0 1.375rem; }
+  .cal { margin-top: .625rem; }
+  .cal__l, .cal__r, .cal--m { padding: .375rem 1rem .625rem; }
+  .cal__ms { gap: .375rem; margin-top: .125rem; }
+  .cal__g { grid-template-rows: 1.625rem; height: 14.75rem; margin-top: 0; }
+  .day { font-size: 1rem; }
+  .day::before { width: 2.1875rem; height: 2.1875rem; margin: -1.09375rem; }
+  .cal__mm .mon, .sea { height: 3.25rem; }
+  .bud__c { padding: .875rem 1.125rem 1rem; }
+  .bud__h { margin-top: .375rem; }
+  .own { margin-top: .625rem; padding: .875rem 1.125rem; }
+  .own__f { font-size: 1.5625rem; }
+  .rng { margin-top: .125rem; }
+  .anss--one { margin-top: .625rem; }
+  .quiz__fi { min-height: 4.75rem; padding: .25rem 0 .875rem; }
+}
+@media (min-width: 761px) and (max-height: 576.2px), (min-width: 761px) and (max-height: 670px) and (min-aspect-ratio: 1470/670), (min-width: 761px) and (max-width: 1099.98px) and (max-height: 670px), (min-width: 761px) and (max-height: 670px) and (hover: none), (min-width: 761px) and (max-height: 670px) and (pointer: coarse) {
+  .bud__h { display: none; }
+}
+/* клавиатура телефона открыта: на странице входа остаются заголовок, поле и кнопка, а колонка стоит от верха, чтобы заголовок не ездил между шагами */
+.quiz--login.is-kb .quiz__top { height: 3.5rem; }
+.quiz--login.is-kb .quiz__in { align-items: start; padding: .875rem 0 .625rem; }
+.quiz--login.is-kb .quiz__sc { -webkit-mask-image: none; mask-image: none; }
+.quiz--login.is-kb .lgn { min-height: 0; }
+.quiz--login.is-kb .quiz__f { display: none; }
+/* телефон на боку: окно такое же низкое, поэтому всё чуть плотнее */
+@media (min-width: 660px) and (min-height: 240px) {
+  .quiz--login.is-kb .quiz__in { padding: .375rem 0 .625rem; }
+  .quiz--login.is-kb .ask__s { margin-top: .375rem; }
+  .quiz--login.is-kb :is(.auth, .frm, .frm .btn--block) { margin-top: .875rem; }
+  .quiz--login.is-kb .auth { gap: .5rem; }
+  .quiz--login.is-kb .fld + .fld, .quiz--login.is-kb .auth__l { margin-top: .625rem; }
+  .quiz--login.is-kb :is(.auth__b, .inp, .btn--block) { height: 3rem; }
+  .quiz--login.is-kb .auth__b { padding: 0 3rem; border-radius: 1rem; }
+  .quiz--login.is-kb .auth__b span { left: 1rem; }
+}

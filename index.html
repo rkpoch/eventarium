@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ивентариум: организация мероприятий</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3Epath%7Bfill:%23111116%7D%40media (prefers-color-scheme:dark)%7Bpath%7Bfill:%23fff%7D%7D%3C/style%3E%3Cpath transform='rotate(-14 16 16)' fill-rule='evenodd' d='M6.6 3H8.1V5.5A2.3 2.3 0 0 0 12.7 5.5V3H19.3V5.5A2.3 2.3 0 0 0 23.9 5.5V3H25.4A4.6 4.6 0 0 1 30 7.6V25.4A4.6 4.6 0 0 1 25.4 30H6.6A4.6 4.6 0 0 1 2 25.4V7.6A4.6 4.6 0 0 1 6.6 3ZM16 10.5C16.59 14.45 19.45 17.31 23.4 17.9C19.45 18.49 16.59 21.35 16 25.3C15.41 21.35 12.55 18.49 8.6 17.9C12.55 17.31 15.41 14.45 16 10.5Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css?v=7fe90540">
+<link rel="stylesheet" href="assets/base.css?v=c6051ff8">
+<link rel="stylesheet" href="assets/landing.css?v=66fbd872">
+<link rel="stylesheet" href="assets/brief.css?v=f49e1b4e">
+<link rel="stylesheet" href="assets/cab.css?v=ea7ea006">
+<link rel="stylesheet" href="assets/chat.css?v=4eda020d">
+<link rel="stylesheet" href="assets/pages.css?v=a4138037">
+<link rel="stylesheet" href="assets/list.css?v=218554b2">
+<link rel="stylesheet" href="assets/smeta.css?v=2da681ec">
+<link rel="stylesheet" href="assets/send.css?v=534c6749">
+<link rel="stylesheet" href="assets/gallery.css?v=d31df606">
+<link rel="stylesheet" href="assets/film.css?v=cb9f3b21">
+<link rel="stylesheet" href="assets/item.css?v=ba0722ca">
+<link rel="stylesheet" href="assets/agency.css?v=b90e3c3f">
+<link rel="stylesheet" href="assets/work.css?v=7ab443db">
+<link rel="stylesheet" href="assets/talks.css?v=e1b691da">
+<link rel="stylesheet" href="assets/program.css?v=f6f40853">
+<link rel="stylesheet" href="assets/video.css?v=8a83cb10">
+<link rel="stylesheet" href="assets/own.css?v=f798ae3b">
+<link rel="stylesheet" href="assets/profile.css?v=c1e0d91f">
+<link rel="stylesheet" href="assets/bin.css?v=5e262fc0">
+<link rel="stylesheet" href="assets/shared.css?v=ce799ef9">
+<link rel="stylesheet" href="assets/catalog.css?v=4a42b3f9">
+<link rel="stylesheet" href="assets/hall.css?v=81ab27d1">
+<style>/* inline: url() inside a custom property resolves against the document only here */
+@media (max-width: 760px) { .card__window { background: var(--ph) 72% 50% / cover no-repeat; } }</style>
+<script>if (/^#shared\//.test(location.hash)) document.documentElement.className = 'in-shared'; else if (/^#catalog/.test(location.hash)) document.documentElement.className = 'in-ct';</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- brand mark: a ticket with an AI spark -->
+    <symbol id="mark" viewBox="0 0 32 32">
+      <!-- calendar page with the AI spark (variant 3б, deeper ring cut-outs), tilted like the old ticket -->
+      <path transform="rotate(-14 16 16)" fill="currentColor" fill-rule="evenodd" d="M6.6 3H8.1V5.5A2.3 2.3 0 0 0 12.7 5.5V3H19.3V5.5A2.3 2.3 0 0 0 23.9 5.5V3H25.4A4.6 4.6 0 0 1 30 7.6V25.4A4.6 4.6 0 0 1 25.4 30H6.6A4.6 4.6 0 0 1 2 25.4V7.6A4.6 4.6 0 0 1 6.6 3ZM16 10.5C16.59 14.45 19.45 17.31 23.4 17.9C19.45 18.49 16.59 21.35 16 25.3C15.41 21.35 12.55 18.49 8.6 17.9C12.55 17.31 15.41 14.45 16 10.5Z"/>
+    </symbol>
+    <!-- Briefik, the platform agent -->
+    <linearGradient id="bfFold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4DEFF"/></linearGradient>
+    <clipPath id="bfClip"><path d="M30 0H74L100 26V94A30 30 0 0 1 70 124H30A30 30 0 0 1 0 94V30A30 30 0 0 1 30 0Z"/></clipPath>
+    <symbol id="bf-body" viewBox="0 0 100 124">
+      <g clip-path="url(#bfClip)">
+        <!-- «Фон, светлый»: lilac to violet from the Стикерпак palette, mixed in OKLab (tools/bf_blends.py) -->
+        <image href="data:image/webp;base64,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" width="100" height="124" preserveAspectRatio="none"/>
+        <path d="M70 0 L104 34" stroke="#2A1C9A" stroke-opacity=".14" stroke-width="3"/>
+      </g>
+      <path d="M74 0V17A9 9 0 0 0 83 26H100Z" fill="url(#bfFold)"/>
+    </symbol>
+
+    <!-- мессенджеры одним цветом -->
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5.5-6.5L19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.4v13.2a1 1 0 0 0 1.53.85l10.4-6.6a1 1 0 0 0 0-1.7l-10.4-6.6a1 1 0 0 0-1.53.85z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.6 6v12M15.4 6v12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.6v4.8h3.3l4.7 3.9V5.7L7.3 9.6zM15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.6v4.8h3.3l4.7 3.9V5.7L7.3 9.6zM16 9.6l4.8 4.8M20.8 9.6L16 14.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6m5.5-6.5L5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V6m-6.5 5.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5l-8.2 8.2a5.3 5.3 0 0 1-7.5-7.5l8.6-8.6a3.5 3.5 0 0 1 5 5l-8.6 8.6a1.8 1.8 0 0 1-2.5-2.5l7.9-7.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4M4.5 19.5l1-4.2L15.8 5a2.1 2.1 0 0 1 3 0l.2.2a2.1 2.1 0 0 1 0 3L8.7 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.2 3.8l1.9 3.9a1.2 1.2 0 0 1-.3 1.4l-1.5 1.3a10.5 10.5 0 0 0 5.3 5.3l1.3-1.5a1.2 1.2 0 0 1 1.4-.3l3.9 1.9a1.2 1.2 0 0 1 .6 1.4l-.6 2.2a2 2 0 0 1-2.1 1.5C10.5 20.4 3.6 13.5 3.1 5.9A2 2 0 0 1 4.6 3.8l2.2-.6a1.2 1.2 0 0 1 1.4.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone-f" viewBox="0 0 24 24"><path fill="currentColor" d="M8.2 3.8l1.9 3.9a1.2 1.2 0 0 1-.3 1.4l-1.5 1.3a10.5 10.5 0 0 0 5.3 5.3l1.3-1.5a1.2 1.2 0 0 1 1.4-.3l3.9 1.9a1.2 1.2 0 0 1 .6 1.4l-.6 2.2a2 2 0 0 1-2.1 1.5C10.5 20.4 3.6 13.5 3.1 5.9A2 2 0 0 1 4.6 3.8l2.2-.6a1.2 1.2 0 0 1 1.4.6z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2l-6.5-4-6.5 4V5A1.5 1.5 0 0 1 7 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7l4 4v12a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M9 12h6M9 16h4"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 16V7A1.5 1.5 0 0 1 5 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><path d="M15.4 15.4L20 20M17.3 10.9a6.4 6.4 0 1 1-12.8 0 6.4 6.4 0 0 1 12.8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tack" viewBox="0 0 24 24"><path d="M8.5 4h7M10 4v5.1c0 .8-.4 1.5-1.1 1.9l-1.4.9c-.6.4-1 1-1 1.7v1h11v-1c0-.7-.4-1.3-1-1.7l-1.4-.9c-.7-.4-1.1-1.1-1.1-1.9V4M12 14.6V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m-4 4l4-4 4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.8h15M9 6.8V5.3a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.3v1.5M6.3 6.8l.8 11.8a1.7 1.7 0 0 0 1.7 1.6h6.4a1.7 1.7 0 0 0 1.7-1.6l.8-11.8M10.2 11v5M13.8 11v5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2l-6.5-4-6.5 4V5A1.5 1.5 0 0 1 7 3.5z"/></symbol><symbol id="i-heart-o" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15.2l-6.5-4-6.5 4V5A1.5 1.5 0 0 1 7 3.5z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.6l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.3 6.9 19l1.1-5.6-4.2-3.9 5.7-.7z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8c.7 4.6 4 7.9 8.6 8.6-4.6.7-7.9 4-8.6 8.6-.7-4.6-4-7.9-8.6-8.6 4.6-.7 7.9-4 8.6-8.6z"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.5 10H14V4.5M4.5 14H10v5.5M14 10l5.5-5.5M10 14l-5.5 5.5"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4.5h5.5V10M10 19.5H4.5V14M19.5 4.5l-6 6M4.5 19.5l6-6"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15M15.5 10l-2 2 2 2"/></g></symbol><symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></g></symbol><symbol id="i-cols" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="7" height="15" rx="2"/><rect x="13.5" y="4.5" width="7" height="15" rx="2"/></g></symbol><symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol><symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.4c1.9.6 3.1 2.2 3.5 4.6"/></g></symbol><symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 7.5L4.5 12 9 16.5M5 12h9.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.5-1.6L13 20.5l-2.5-1.6L8 20.5l-2-1.3z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 7h10M9.5 12h10M9.5 17h10"/><path d="M4.5 7l1 1 2-2M4.5 12l1 1 2-2M4.5 17l1 1 2-2"/></g></symbol><symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3.5" width="12" height="17" rx="2.5"/><circle cx="12" cy="14.5" r="3"/><circle cx="12" cy="7.5" r="1"/></g></symbol><symbol id="i-light" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18.5h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></g></symbol><symbol id="i-screen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></g></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/></symbol><symbol id="i-bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="14" rx="3"/><path d="M4 11h16M7.5 17.5V20M16.5 17.5V20"/><circle cx="8" cy="14.3" r=".6" fill="currentColor"/><circle cx="16" cy="14.3" r=".6" fill="currentColor"/></g></symbol><symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.5-2h6l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></g></symbol><symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></g></symbol><symbol id="i-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v3.7a2.7 2.7 0 0 0 5.4 0V3.5M7.7 3.5v17M17.5 14V3.5c-2.4 1.1-3.7 3.8-3.7 7.3V14h3.7zM17.5 14v6.5"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8M12 3.5a5.5 5.5 0 0 1 4.9 8 4 4 0 0 1-2.4 4.5h-5a4 4 0 0 1-2.4-4.5 5.5 5.5 0 0 1 4.9-8zM12 16.5l2.5-2.5"/></symbol>
+<symbol id="i-hanger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 9.5V8.6c1.2-.3 2-1.2 2-2.3a2.1 2.1 0 0 0-4.2 0M12 9.5l8.4 6.2c1 .7.5 2.3-.8 2.3H4.4c-1.3 0-1.8-1.6-.8-2.3z"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5L3 19.5h18zM12 4.5V3M12 11l-3.5 8.5M12 11l3.5 8.5"/></symbol>
+<symbol id="i-boat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 14.5h16l-2 4.5H6zM12 14.5V4l5.5 7.5H12M12 6l-4 5.5h4"/></symbol>
+<symbol id="i-mail-f" viewBox="0 0 24 24"><path fill="currentColor" d="M3.1 6.8A2.7 2.7 0 0 1 5.7 4.8h12.6a2.7 2.7 0 0 1 2.6 2l-7.8 5.3a2 2 0 0 1-2.2 0zM3 9.1l6.9 4.6a3.8 3.8 0 0 0 4.2 0L21 9.1v7.4a2.7 2.7 0 0 1-2.7 2.7H5.7A2.7 2.7 0 0 1 3 16.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></g></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 5.8A8.6 8.6 0 0 1 12 5.5C18 5.5 21.5 12 21.5 12a16 16 0 0 1-2.6 3.4M16.3 17.1A8.7 8.7 0 0 1 12 18.5C6 18.5 2.5 12 2.5 12a16.2 16.2 0 0 1 4.9-5M10 10a2.8 2.8 0 0 0 4 4M4 4l16 16"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></symbol>
+<symbol id="i-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.6 3.2-3.6 3.2-1 0 1.7-1.8 2.5-3.2 3.2M12 6.8c0-2.6-3.2-3.6-3.2-1 0 1.7 1.8 2.5 3.2 3.2M12 11.2V21M12 16c-2.5-2.5-5.5-1.5-5.5-1.5S7.5 18 12 18M12 16c2.5-2.5 5.5-1.5 5.5-1.5S16.5 18 12 18"/></g></symbol><symbol id="i-mic2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></g></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M7.5 16.5l9-9M9 7.5h7.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c.7-3.4 3.6-5.5 7-5.5s6.3 2.1 7 5.5"/></g></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 19.5c.7-3.4 3.3-5.5 6.5-5.5 1.6 0 3 .5 4.1 1.4M18 13v6M15 16h6"/></g></symbol><symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18v-2.5H3zM12 6.5V20M12 6.5C10.5 3.5 7 3.5 7.2 5.5 7.4 7 10 6.5 12 6.5zM12 6.5c1.5-3 5-3 4.8-1 -.2 1.5-2.8 1-4.8 1z"/></g></symbol><symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 15.5l-4.5-4.5-8.5 8.5"/></g></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5L3.5 10.5l7 2.5 2.5 7zM10.5 13l4-4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></g></symbol><symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l2.5 2"/></g></symbol><symbol id="i-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></g></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 7h12l-3.5-3.5M17 17H5l3.5 3.5"/></symbol><symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M9 4.5h6l-1.5 3.5h-3z"/></g></symbol><symbol id="i-cake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15M6 20.5v-6h12v6M8 14.5v-4h8v4M12 10.5V8M12 5.5v.5"/></g></symbol><symbol id="i-glass" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.6 3.5h8.8l.5 5a4.92 4.92 0 0 1-9.8 0zM12 13v7.5M8.5 20.5h7"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.3v5M12 7.9v.01"/></g></symbol><symbol id="i-park" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M10 16.2V7.8h2.6a2.6 2.6 0 0 1 0 5.2H10"/></g></symbol><symbol id="i-umbrella" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12.7a8.5 8.5 0 0 1 17 0zM12 4.2V3M12 12.7v5.8a2.1 2.1 0 0 0 4.2 0"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M6 18l1.4-1.4M16.6 7.4L18 6"/></g></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.5 4.5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3M10 16.5L5.5 12 10 7.5M5.5 12H15"/></symbol><symbol id="i-doc2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7l4 4v12a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M13.5 3.5v4h4"/></g></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5a2 2 0 0 1 2-2h11v4"/><rect x="4" y="7.5" width="16" height="12" rx="2.5"/><path d="M16 13.5h1.5"/></g></symbol><symbol id="i-plus-c" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></g></symbol><symbol id="i-chev-d" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 10l5 5 5-5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= LANDING ================= -->
+<div id="landing">
+  <!-- The page scrolls natively; the stage is sticky, so only the cards move -->
+  <section class="scrolly" id="scrolly" aria-label="Подбор для мероприятия">
+    <div class="stage" id="stage">
+      <div class="bg" aria-hidden="true">
+        <img class="bg__img is-active" src="assets/demo/event.webp" alt="" data-i="0" data-veil="off" data-focus="0.8020 0.4171 0.2 0.1687 1 1" data-focus-sm="0.7936 0.4258 0.2 0.1883 1 1" data-peak="0.5864 0.4962">
+        <img class="bg__img" src="assets/demo/catering-wide.webp" alt="" data-i="1" data-tone="dark" data-focus="0.6303 0.4239 0.2158">
+        <img class="bg__img" src="assets/demo/specialists.jpg" alt="" data-i="2" style="object-position:72% 30%">
+        <img class="bg__img" src="assets/demo/agency-prod.webp" alt="" data-i="3" data-tone="dark" data-focus="0.7534 0.3950 0.4176 0.2838 1 1.1" data-top="0.203 0.045">
+        <img class="bg__img" src="assets/demo/pm.jpg" alt="" data-i="4" data-veil="off" style="object-position:50% 0%">
+        <img class="bg__img" src="assets/demo/hall.jpg" alt="" data-i="5" data-light-fallback style="object-position:50% 50%">
+      </div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="veil veil--dark" aria-hidden="true"></div>
+
+      <header class="top">
+        <a class="logo" href="#" data-home aria-label="Ивентариум, на главную"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span class="logo__word">ивентариум</span></a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="#catalog" data-go="catalog">Каталог</a>
+          <a href="#" data-noop>Биржа запросов</a>
+          <a href="#" data-noop>Тендеры</a>
+          <a href="#" data-noop>Комьюнити</a>
+        </nav>
+        <div class="top__actions">
+          <a href="#project" class="nav-link" data-signin>Войти</a>
+          <button class="btn btn--dark btn--sm" type="button" data-focus-composer>Создать запрос</button>
+          <button class="icon-btn top__burger" type="button" aria-label="Меню"><svg width="22" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        </div>
+      </header>
+
+      <div class="hero" id="hero">
+        <div class="hero__left" id="left">
+
+          <!-- Intro: the only action is the brief field -->
+          <div class="intro" id="intro">
+            <h1 class="h1">Всё для организации <br class="br-d">мероприятия <br class="br-d"><span class="nw">в&nbsp;одной AI-платформе</span></h1>
+            <div class="aud" role="tablist" aria-label="Для кого платформа">
+              <div class="aud__in">
+                <span class="aud__thumb" aria-hidden="true"></span>
+                <button class="aud__tab is-active" type="button" role="tab" aria-selected="true" data-aud="client"><span class="aud__f">Для заказчика</span><span class="aud__s">Заказчик</span></button>
+                <button class="aud__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-aud="agency"><span class="aud__f">Для ивент-агентства</span><span class="aud__s">Ивент-агентство</span></button>
+                <button class="aud__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-aud="vendor"><span class="aud__f">Для подрядчика</span><span class="aud__s">Подрядчик</span></button>
+              </div>
+            </div>
+            <form class="composer" id="composer" autocomplete="off">
+              <label class="sr" for="brief">Опишите мероприятие</label>
+              <textarea id="brief" rows="3" placeholder="Опишите ваш проект, и&nbsp;мы подберём площадку, кейтеринг и&nbsp;специалистов"></textarea>
+              <div class="composer__bar">
+                <div class="composer__tools">
+                  <button class="icon-btn" type="button" aria-label="Прикрепить бриф или ТЗ" title="Прикрепить бриф или ТЗ"><svg width="20" height="20" aria-hidden="true"><use href="#i-clip"/></svg></button>
+                  <button class="icon-btn" type="button" aria-label="Надиктовать голосом" title="Надиктовать голосом"><svg width="20" height="20" aria-hidden="true"><use href="#i-mic"/></svg></button>
+                </div>
+                <button class="btn btn--dark" type="submit">Подобрать<svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail" id="rail" aria-label="Что подбирает Ивентариум">
+        <div class="rail__track" id="track">
+          <article class="card" data-i="0" style="--ph:url(assets/demo/event-card.jpg)">
+            <div class="card__window"></div>
+            <div class="card__panel">
+              <div class="card__text"><h2 class="card__title"><a href="#catalog/venue" data-go="catalog/venue">Площадки</a></h2><p class="card__desc">лофты, залы, загородные</p></div>
+              <button class="card__add" type="button" data-add="0" aria-pressed="false" aria-label="Добавить площадки в запрос"><svg class="i-plus" width="22" height="22" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-check" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></button>
+            </div>
+          </article>
+          <article class="card" data-i="1" style="--ph:url(assets/demo/catering.jpg)">
+            <div class="card__window"></div>
+            <div class="card__panel">
+              <div class="card__text"><h2 class="card__title"><a href="#catalog/catering" data-go="catalog/catering">Кейтеринг</a></h2><p class="card__desc">банкет, фуршет, выездной</p></div>
+              <button class="card__add" type="button" data-add="1" aria-pressed="false" aria-label="Добавить кейтеринг в запрос"><svg class="i-plus" width="22" height="22" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-check" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></button>
+            </div>
+          </article>
+          <article class="card" data-i="2" style="--ph:url(assets/demo/specialists.jpg)">
+            <div class="card__window"></div>
+            <div class="card__panel">
+              <div class="card__text"><h2 class="card__title"><a href="#catalog" data-act="ctTeam">Специалисты</a></h2><p class="card__desc">ведущие, DJ, фото, видео</p></div>
+              <button class="card__add" type="button" data-add="2" aria-pressed="false" aria-label="Добавить специалистов в запрос"><svg class="i-plus" width="22" height="22" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-check" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></button>
+            </div>
+          </article>
+          <article class="card" data-i="3" style="--ph:url(assets/demo/agency-card.jpg)">
+            <div class="card__window"></div>
+            <div class="card__panel">
+              <div class="card__text"><h2 class="card__title"><a href="#catalog/agency" data-go="catalog/agency">Ивент-агентства</a></h2><p class="card__desc">полный цикл под ключ</p></div>
+              <button class="card__add" type="button" data-add="3" aria-pressed="false" aria-label="Добавить агентство в запрос"><svg class="i-plus" width="22" height="22" aria-hidden="true"><use href="#i-plus"/></svg><svg class="i-check" width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg></button>
+            </div>
+          </article>
+          <article class="card" data-i="4" style="--ph:url(assets/demo/pm.jpg)">
+            <div class="card__window"></div>
+            <div class="card__panel">
+              <div class="card__text"><h2 class="card__title">Управление проектом</h2><p class="card__desc">площадка, меню, команда и&nbsp;смета в&nbsp;одном кабинете</p></div>
+              <button class="card__add card__go" type="button" data-signin aria-label="Войти в кабинет"><svg width="22" height="22" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+        </div>
+        <div class="pager" id="pager" role="tablist" aria-label="Разделы подбора">
+          <button type="button" role="tab" class="is-active" aria-selected="true" data-pg="0"><span>Площадки</span></button>
+          <button type="button" role="tab" aria-selected="false" data-pg="1"><span>Кейтеринг</span></button>
+          <button type="button" role="tab" aria-selected="false" data-pg="2"><span>Специалисты</span></button>
+          <button type="button" role="tab" aria-selected="false" data-pg="3"><span>Ивент-агентства</span></button>
+          <button type="button" role="tab" aria-selected="false" data-pg="4"><span>Управление проектом</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot__in">
+      <div class="foot__cols">
+        <div><h3>Каталог</h3><ul><li><a href="#catalog/venue" data-go="catalog/venue">Площадки</a></li><li><a href="#catalog/catering" data-go="catalog/catering">Кейтеринг</a></li><li><a href="#catalog" data-act="ctTeam">Специалисты</a></li><li><a href="#catalog/agency" data-go="catalog/agency">Ивент-агентства</a></li><li><a href="#" data-noop>Концепции</a></li></ul></div>
+        <div><h3>Работа и знания</h3><ul><li><a href="#" data-noop>Биржа запросов</a></li><li><a href="#" data-noop>Event-тендеры</a></li><li><a href="#" data-noop>Комьюнити</a></li><li><a href="#" data-noop>База знаний</a></li><li><a href="#" data-noop>Афиша</a></li></ul></div>
+        <div><h3>Компания</h3><ul><li><a href="#" data-noop>О проекте</a></li><li><a href="#" data-noop>Отзывы</a></li><li><a href="#" data-noop>Сотрудничество</a></li><li><a href="#" data-noop>Контакты</a></li></ul></div>
+        <div><h3>Документы и помощь</h3><ul><li><a href="#" data-noop>Помощь</a></li><li><a href="#" data-noop>Правила сервиса</a></li><li><a href="#" data-noop>Конфиденциальность</a></li><li><a href="#" data-noop>Согласие на обработку данных</a></li><li><a href="#" data-noop>Реквизиты</a></li></ul></div>
+      </div>
+      <div class="foot__bottom">
+        <a class="logo logo--light" href="#" data-home aria-label="Ивентариум"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span class="logo__word">ивентариум</span></a>
+        <div class="foot__contacts"><span>© 2026 Ивентариум</span></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="ct" id="catalog" hidden></div>
+
+<!-- ================= Опросник ================= -->
+<div class="quiz" id="quiz" hidden>
+  <div class="quiz__bg" aria-hidden="true"></div>
+  <header class="quiz__top">
+    <a class="logo" href="#" data-home aria-label="Ивентариум, на главную"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span class="logo__word">ивентариум</span></a>
+    <div class="quiz__bar" id="qbar"></div>
+    <span class="quiz__n num" id="qnum"></span>
+  </header>
+  <div class="quiz__sc"><main class="quiz__in" id="qbox"></main></div>
+  <footer class="quiz__f"><div class="quiz__fi" id="qfoot"></div></footer>
+</div>
+
+<!-- ================= Кабинет ================= -->
+<div class="cab" id="cab" hidden>
+  <header class="ch"><div class="ch__in">
+    <div class="ch__l">
+      <a class="logo" href="#" data-home aria-label="Ивентариум, на главную"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg><span class="logo__word">ивентариум</span></a>
+      <button class="ch__ev" id="chEv" type="button" data-act="events" aria-haspopup="menu"><span></span><svg width="20" height="20" aria-hidden="true"><use href="#i-chev"/></svg></button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Разделы мероприятия"></nav>
+    <div class="ch__r">
+      <div class="ch__sum" id="chSum"></div>
+      <button class="ch__me" id="chMe" type="button" data-act="me" aria-label="Профиль"></button>
+    </div>
+  </div></header>
+  <div class="cw">
+    <aside class="chat" id="chat" aria-label="Чат с Брификом">
+      <div class="chat__top"><span class="chat__n" id="chatN">Брифик</span><div><button class="icon-btn" type="button" data-act="chatFold" aria-label="Свернуть чат"><svg width="20" height="20" aria-hidden="true"><use href="#i-minus"/></svg></button><button class="icon-btn" type="button" data-act="chatFull" aria-label="Развернуть чат"><svg class="ce" width="20" height="20" aria-hidden="true"><use href="#i-expand"/></svg><svg class="cs" width="20" height="20" aria-hidden="true"><use href="#i-shrink"/></svg></button><button class="icon-btn" type="button" data-act="chatClose" aria-label="Закрыть чат"><svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg></button></div></div>
+      <div class="chat__sc" id="chatSc"><div class="chat__in" id="chatIn" aria-live="polite"></div></div>
+      <form class="cin" id="cin" autocomplete="off">
+        <button class="icon-btn cin__i cin__c" type="button" data-act="attach" aria-label="Прикрепить файл"><svg width="20" height="20" aria-hidden="true"><use href="#i-clip"/></svg></button>
+        <label class="sr" for="cinT">Сообщение Брифику</label>
+        <textarea id="cinT" rows="1" placeholder="Напишите Брифику"></textarea>
+        <button class="icon-btn cin__i cin__m" type="button" data-act="noop" aria-label="Надиктовать голосом"><svg width="20" height="20" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <button class="cin__s" type="submit" id="cinS" aria-label="Отправить"><svg width="20" height="20" aria-hidden="true"><use href="#i-up"/></svg></button>
+      </form>
+    </aside>
+    <main class="pg" id="page" tabindex="-1"></main>
+  </div>
+  <button class="fab" type="button" id="fab" data-act="chatOpen" aria-label="Спросить Брифика"></button>
+  <div class="mb" id="mb"></div>
+</div>
+
+<div id="ovl"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/data.js?v=f3d0a01c"></script>
+<script src="assets/look.js?v=fe29a8ee"></script>
+<script src="assets/more-venues.js?v=2f1d870b"></script>
+<script src="assets/more-team.js?v=3505cc2b"></script>
+<script src="assets/more-food.js?v=90230b05"></script>
+<script src="assets/more-cases.js?v=6ac2b18e"></script>
+<script src="assets/said.js?v=38314b4b"></script>
+<script src="assets/core.js?v=a5e64468"></script>
+<script src="assets/map.js?v=4e4edb4c"></script>
+<script src="assets/landing.js?v=03089e08"></script>
+<script src="assets/brief.js?v=7428d1b7"></script>
+<script src="assets/chat.js?v=24db62a5"></script>
+<script src="assets/ask.js?v=f7367b92"></script>
+<script src="assets/cabinet.js?v=5e86eecc"></script>
+<script src="assets/film.js?v=560eb0a7"></script>
+<script src="assets/deals.js?v=2dd58eb5"></script>
+<script src="assets/pick.js?v=c90013f4"></script>
+<script src="assets/mini.js?v=1a4a706a"></script>
+<script src="assets/list.js?v=fd5da9bf"></script>
+<script src="assets/smeta.js?v=fcec1b21"></script>
+<script src="assets/gallery.js?v=b5495352"></script>
+<script src="assets/match.js?v=bdd25819"></script>
+<script src="assets/vibe.js?v=042564fd"></script>
+<script src="assets/talks.js?v=7dd28425"></script>
+<script src="assets/plan.js?v=d95248c7"></script>
+<script src="assets/program.js?v=64f2b54a"></script>
+<script src="assets/later.js?v=518233ca"></script>
+<script src="assets/video.js?v=8e60e94d"></script>
+<script src="assets/own.js?v=04845b89"></script>
+<script src="assets/profile.js?v=c37d180a"></script>
+<script src="assets/bin.js?v=c05ee70d"></script>
+<script src="assets/shared.js?v=3ef3579d"></script>
+<script src="assets/catalog.js?v=b5d3db3f"></script>
+<script src="assets/hall.js?v=2268d79a"></script>
+<script>EV.restore(); EV.meet(); EV.route();</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* Поля и код для входа, страница «Профиль» и её окна */
+
+/* ---------- форма ---------- */
+.frm .btn--block { margin-top: 1.25rem; }
+.frm .is-bad .lab { color: var(--bad); }
+.frm .is-bad .inp { background: #fff; box-shadow: inset 0 0 0 1.5px var(--bad); }
+.frm__l { display: flex; min-height: 2.75rem; margin: .5rem auto 0; }
+.frm.is-busy .btn, .frm.is-busy .cod__b i { animation: pulse .5s ease-in-out infinite alternate; }
+.pw { position: relative; display: block; }
+.pw .inp { padding-right: 3.5rem; }
+.pw .icon-btn { position: absolute; right: .375rem; top: 50%; margin-top: -1.375rem; }
+
+/* ---------- код из 6 цифр: одно поле лежит поверх шести клеток ---------- */
+.cod__to { overflow-wrap: anywhere; }
+.cod__x { min-height: 2.75rem; }
+.cod__b { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .625rem; }
+.cod__i { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 1rem; outline: 0; background: none; color: transparent; -webkit-text-fill-color: transparent; caret-color: transparent; font-size: 1.625rem; letter-spacing: -.5em; }
+.cod__i::selection { background: transparent; }
+.cod__i:-webkit-autofill { -webkit-text-fill-color: transparent; transition: background-color 9999s; }
+.cod__b i { display: grid; place-items: center; height: 4rem; border-radius: 1rem; background: var(--soft); font-style: normal; font-size: 1.625rem; font-weight: 500; font-variant-numeric: tabular-nums; transition: background .2s, box-shadow .2s; }
+.cod__i:focus ~ .is-at { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cod__i:focus ~ .is-at::after { content: ''; width: 1.5px; height: 1.625rem; background: var(--ink); animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.cod__n { display: flex; align-items: center; min-height: 2.75rem; margin-top: .625rem; font-size: .9375rem; color: var(--ink-2); }
+.cod__n .lnk { min-height: 2.75rem; }
+
+/* ---------- профиль ---------- */
+.pg--prf .ph + .pan { margin-top: 1.75rem; }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.625rem; padding: .75rem 0; }
+.set .row__t { min-width: 0; overflow-wrap: anywhere; }
+.set .lnk { position: relative; flex: none; }
+.set .lnk::after { content: ''; position: absolute; inset: -.375rem -.75rem; }
+.prf__s { margin: 1.25rem 0 0; font-weight: 400; }
+.prf__n { flex: none; font-size: .9375rem; color: var(--ink-3); }
+.prf__all { min-height: 2.75rem; }
+.prf__to { margin: 1.5rem 0 .875rem; }
+.prf__to .chips { margin-top: 0; }
+.prf__to .chip { background: var(--soft); }
+.prf__to .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (hover: hover) { .prf__to .chip:not([aria-pressed="true"]):hover { background: var(--soft-2); color: var(--ink); } }
+.prf__x { margin: 2.75rem 0 0 14.5rem; }
+
+/* ---------- окна профиля ---------- */
+.mdl--me .frm { margin-top: 1.5rem; }
+.mdl--me .cod__x + .frm { margin-top: .75rem; }
+.prf__l { margin-top: 1.25rem; }
+.prf__l li + li { margin-top: .5rem; }
+.mdl--me .shl__i { width: calc(100% + 2rem); margin: 1rem -1rem 0; }
+.mdl--me .shl__i + .btn { margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  .cod__b { gap: .5rem; }
+  .cod__b i { height: 3.75rem; }
+  .prf__x { width: 100%; margin-left: 0; }
+  .prf__to .chips { display: grid; grid-template-columns: 1fr 1fr; }
+  .prf__to .chip { justify-content: center; text-align: center; }
+  /* окно стоит над клавиатурой телефона целиком */
+  .is-kb > .mdl--me { max-height: calc(100% - .75rem); padding-bottom: .75rem; }
+}

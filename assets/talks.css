@@ -1,0 +1,305 @@
+/* ---------- сообщения: слева список, справа диалог, оба во всю высоту окна ---------- */
+.tk__lt { display: flex; align-items: center; min-height: 2.75rem; }
+.tk__lt h1 { font-size: 1.75rem; line-height: 1.15; font-weight: 500; letter-spacing: -.03em; }
+.tk__g { margin: 1.375rem .75rem .375rem; font-size: .9375rem; line-height: 1.3; font-weight: 400; color: var(--ink-3); }
+.tk__r { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: .875rem; row-gap: .1875rem; align-content: center; width: 100%; min-height: 4.25rem; padding: .625rem .75rem; border-radius: 1.125rem; text-align: left; transition: background .2s, box-shadow .2s; }
+.tk__r .av, .tk__bf { grid-row: 1 / 3; align-self: center; }
+.tk__bf { display: grid; place-items: center; width: 3rem; height: 3rem; }
+.tk__bf .bf { width: 2.375rem; height: auto; }
+.tk__rn { display: flex; flex-wrap: wrap; column-gap: .5rem; height: 1.375rem; overflow: hidden; line-height: 1.375rem; }
+.tk__rn b { max-width: 100%; font-size: 1rem; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk__rn small { font-size: .875rem; color: var(--ink-3); white-space: nowrap; }
+.tk__r time { font-size: .875rem; line-height: 1.375rem; color: var(--ink-3); }
+.tk__rl { min-width: 0; font-size: .9375rem; line-height: 1.25rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk__rl:last-child, .tk__r--bf .tk__rn { grid-column: 2 / -1; }
+.tk__rl.is-new { color: var(--ink); }
+.tk__n { justify-self: end; min-width: 1.25rem; height: 1.25rem; padding: 0 .375rem; border-radius: .625rem; background: var(--ink); color: #fff; font-size: .8125rem; line-height: 1.25rem; font-style: normal; font-weight: 500; text-align: center; }
+/* поиск: одно и то же поле в списке и внутри переписки */
+.tk__f { display: flex; align-items: center; flex: 1; min-width: 0; height: 2.75rem; padding-left: .9375rem; border-radius: 1.375rem; background: #fff; cursor: text; }
+.tk__f > svg { flex: none; color: var(--ink-3); }
+.tk__f input { flex: 1; min-width: 0; height: 100%; padding: 0 .75rem 0 .625rem; border: 0; outline: 0; background: none; font-size: 1rem; text-overflow: ellipsis; }
+.tk__f input::placeholder { color: var(--ink-3); opacity: 1; }
+.tk__f input:placeholder-shown + .icon-btn { display: none; }
+.tk__no { margin: 1.5rem .75rem; font-size: 1rem; line-height: 1.4; color: var(--ink-3); }
+.tk__r--m .tk__rl { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+.tk__r mark { background: none; color: var(--ink); font-weight: 500; }
+.tk__uc { flex: none; padding: 0 1rem 0 .25rem; font-size: .9375rem; color: var(--ink-3); white-space: nowrap; }
+.tk__ua { flex: none; display: flex; }
+.tk__ua[hidden] { display: none; }
+.tk__uc:has(+ .tk__ua:not([hidden])) { padding-right: .375rem; }
+.tk__ua .icon-btn:first-child svg { transform: rotate(180deg); }
+.tm mark { margin: 0 -1px; padding: .125rem 1px; border-radius: .25rem; background: rgba(17, 17, 22, .14); color: inherit; }
+.tm--me mark { background: rgba(255, 255, 255, .28); }
+.tm.is-hit mark { background: var(--ink); color: #fff; }
+.tm--me.is-hit mark { background: #fff; color: var(--ink); }
+/* закреплённое сообщение одной строкой */
+.tk__y { flex: none; display: flex; align-items: center; gap: .5rem; padding: 0 var(--tkr) 0 calc(var(--tkl) - .75rem); border-bottom: 1px solid var(--line); }
+.tk__y:empty { display: none; }
+.tk__yt { display: flex; align-items: center; gap: .625rem; flex: 1; min-width: 0; height: 3.25rem; padding: 0 .75rem; border-radius: 1rem; font-size: .9375rem; text-align: left; }
+.tk__yt svg { flex: none; }
+.tk__yt b { min-width: 0; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk__yt small { flex: none; margin-left: auto; padding-left: .5rem; font-size: .875rem; color: var(--ink-3); }
+@media (hover: hover) { .tk__yt:hover b { color: var(--ink-2); } }
+/* шапка диалога */
+.tk__h { flex: none; display: flex; align-items: center; gap: 1.5rem; }
+.tk__who { display: flex; align-items: center; gap: .875rem; min-width: 0; margin-right: auto; border-radius: 1rem; text-align: left; }
+/* имя целиком в первой строке, пометка рядом с ролью, а не помещается, то строкой ниже */
+.tk__t { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; min-width: 0; }
+.tk__nm { display: contents; }
+.tk__nm > :not(b) { order: 2; }
+.tk__nm b { flex: 0 0 100%; min-width: 0; font-size: 1.125rem; line-height: 1.3; font-weight: 500; letter-spacing: -.016em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tk__t small { order: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; max-width: 100%; margin-top: .125rem; font-size: .9375rem; line-height: 1.3; color: var(--ink-3); white-space: nowrap; }
+.tk__ro { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tk__k { display: none; }
+.tk__t .live { flex: none; }
+.tk__hl, .tk__hs { font-style: normal; }
+.tk__s { flex: none; display: inline-flex; align-items: baseline; gap: .25rem; font-size: .9375rem; line-height: 1.3; font-style: normal; color: var(--ink-3); white-space: nowrap; }
+.tk__s svg { align-self: center; }
+.tk__s--ok { color: var(--ok); }
+.tk__s--set { color: var(--ink); }
+.tk__s--set svg { color: var(--ok); }
+.tk__s--ask, .tk__s--no { color: var(--ink); font-weight: 500; }
+@media (hover: hover) { button.tk__who:hover b { color: var(--ink-2); } }
+.tk__c, .tk__do { flex: none; display: flex; align-items: center; gap: .75rem; }
+.tk__do { gap: .5rem; }
+.tk__do .is-on { background: var(--soft-2); }
+.tk__re { height: 2.75rem; padding: 0 1.125rem; border-radius: 1.375rem; background: var(--soft); font-size: 1rem; white-space: nowrap; transition: background .2s; }
+.tk__ok { display: inline-flex; align-items: center; gap: .375rem; font-size: 1rem; white-space: nowrap; }
+.tk__ok--w { color: var(--ink-2); }
+.tk__p { display: flex; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 1.125rem 0 .875rem; border-radius: 1.375rem; background: var(--soft); font-size: 1rem; white-space: nowrap; transition: background .2s; }
+.tk__p b { font-weight: 400; }
+@media (hover: hover) { .tk__p:hover, .tk__re:hover { background: var(--soft-3); } }
+.tk__b { display: none; }
+/* лента: собеседник у левого края, свои сообщения у правого */
+.tk__m { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 1.125rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.125rem), transparent); }
+.tk__m::-webkit-scrollbar { display: none; }
+.tk__i { display: flex; flex-direction: column; padding: 1.75rem var(--tkr) 1.5rem var(--tkl); }
+.tm { position: relative; display: flex; flex-direction: column; align-items: flex-start; max-width: min(35rem, 78%); margin-top: 1.125rem; }
+.tm--n + .tm { margin-top: .25rem; }
+/* кто пишет: маленькое лицо и имя над первым сообщением подряд */
+.tm__by { display: flex; align-items: center; gap: .5rem; height: 1.5rem; margin-bottom: .5rem; font-size: .875rem; line-height: 1.2; color: var(--ink-2); }
+.tm__by .av { width: 1.5rem; height: 1.5rem; font-size: .5625rem; }
+.tm__by ~ .tm__u { top: calc(2rem + 1px); }
+.tm:first-child { margin-top: 0; }
+.tm p { padding: .6875rem 1rem .75rem; border-radius: 1.25rem; background: var(--soft); font-size: 1rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
+.tm--them { align-self: flex-start; }
+.tm--them:not(.tm--n) p { border-bottom-left-radius: .375rem; }
+.tm--me { align-self: flex-end; align-items: flex-end; }
+.tm--me p { background: var(--ink); color: #fff; }
+.tm--me:not(.tm--n) p { border-bottom-right-radius: .375rem; }
+/* «…» у сообщения видно при наведении; на телефоне сообщение держат пальцем */
+.tm__u { position: absolute; top: 1px; left: calc(100% + .25rem); opacity: 0; transition: opacity .15s, background .2s; }
+.tm--me .tm__u { left: auto; right: calc(100% + .25rem); }
+.tm:hover .tm__u, .tm__u:focus-visible, .tm.is-on .tm__u { opacity: 1; }
+.tm p, .tm__f { transition: background .5s; }
+.tm--them.is-lit p, .tm--them.is-lit .tm__f, .tm--them.is-on p, .tm--them.is-on .tm__f { background: var(--soft-3); }
+.tm--me.is-lit p, .tm--me.is-lit .tm__f, .tm--me.is-on p, .tm--me.is-on .tm__f { background: var(--ink-2); }
+@media (hover: none) {
+  .tm__u { width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tm[data-i] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}
+.tm time { margin: .375rem .25rem 0; font-size: .875rem; line-height: 1.2; color: var(--ink-3); }
+.tm--me time { display: inline-flex; align-items: center; gap: .3125rem; }
+.tk__v { flex: none; width: 1.25rem; height: .75rem; }
+.tm .btn { margin-top: .75rem; }
+.tm--n .btn { margin-bottom: .5rem; }
+.tm .mph img { width: 9.25rem; height: 9.25rem; border-radius: 1.25rem; }
+.tm__f { display: flex; align-items: center; gap: .75rem; max-width: 100%; padding: .75rem 1.125rem .75rem .875rem; border-radius: 1.25rem; background: var(--soft); }
+.tm__f svg { flex: none; }
+.tm__f span { min-width: 0; }
+.tm__f b { display: block; font-size: 1rem; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
+.tm__f small { font-size: .875rem; color: var(--ink-3); }
+.tm--me .tm__f { background: var(--ink); color: #fff; }
+.tm--me .tm__f small { color: rgba(255, 255, 255, .66); }
+.tk__a { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .875rem; }
+.tk__d8 { align-self: center; margin: 1.5rem 0 .125rem; font-size: .875rem; color: var(--ink-3); }
+.tk__d8:first-child { margin-top: 0; }
+.tm--dots p { display: flex; gap: .3125rem; align-items: center; height: 2.9375rem; }
+.tm--dots i { width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--ink-3); animation: dot 1.1s ease-in-out infinite; }
+.tm--dots i:nth-child(2) { animation-delay: .16s; }
+.tm--dots i:nth-child(3) { animation-delay: .32s; }
+/* ещё не писали: работы, цена, когда свободен */
+.tk__e { max-width: 38.75rem; }
+.tk__e + .tm { margin-top: 2rem; }
+.tk__ph { display: flex; gap: .5rem; width: min(100%, var(--n) * 11.75rem - .5rem); margin-bottom: 1.375rem; }
+.tk__ph span { flex: 0 1 11.25rem; aspect-ratio: 4 / 3; border-radius: 1.125rem; overflow: hidden; background: var(--soft-2); }
+.tk__ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+@media (hover: hover) { button.tk__ph:hover img { transform: scale(1.04); } }
+.tk__sum { margin-bottom: .25rem; font-size: 2rem; line-height: 1.15; font-weight: 500; letter-spacing: -.032em; }
+.tk__e p { max-width: 35rem; font-size: 1.0625rem; line-height: 1.45; }
+.tk__e .tk__sum { font-size: 2rem; line-height: 1.15; }
+.tk__e .fx { margin-top: .875rem; }
+.tk__go { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; font-size: 1rem; }
+.tk__go .num { color: var(--ink-3); }
+/* ответы под письмом Брифика одной строкой и поле */
+.tk__q { flex: none; display: flex; gap: .5rem; padding: 0 var(--tkr) .875rem var(--tkl); overflow-x: auto; scrollbar-width: none; }
+.tk__q::-webkit-scrollbar { display: none; }
+.tk__q .chip { flex: none; white-space: nowrap; }
+.tk__q:empty { display: none; }
+.tk__q .chip { background: var(--soft); }
+@media (hover: hover) { .tk__q .chip:hover { background: var(--ink); } }
+.tk__o { flex: none; padding: 0 var(--tkr) 1.5rem var(--tkl); }
+.tin { background: var(--soft); }
+.tk__x { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; min-height: 3.5rem; font-size: 1rem; color: var(--ink-2); }
+.tk__x .lnk { min-height: 0; font-size: inherit; }
+/* Брифик: сводка всех переписок, письмо сразу нескольким и ответы на него */
+.tk__bn { gap: .75rem; }
+.tk__bn .bf { flex: none; width: 2.125rem; height: auto; }
+.tk__bn b { font-size: 1.125rem; line-height: 1.3; font-weight: 500; letter-spacing: -.016em; }
+.bfd__t { margin-top: 1.75rem; font-size: 1rem; line-height: 1.5; }
+.tk__i > div:first-child > .bfd__t { margin-top: 0; }
+.tk__i > .tm + .bfd__t { margin-top: 1.5rem; }
+.tk__i > .bfd__t + .tm { margin-top: 2rem; }
+.bfd__t p { max-width: 38.75rem; text-wrap: pretty; }
+.bfd__t p + p { margin-top: .5rem; }
+.bfd__t > .bf { display: block; width: 2.75rem; height: auto; margin-bottom: .875rem; }
+.bfd__t .vs__i { background: var(--soft); }
+.bfd__b { margin: 1.375rem -.75rem 0; }
+.bfd__h, .bfd__r { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.3fr); align-items: center; column-gap: .875rem; padding: 0 .75rem; }
+.bfd__b--2 > * { grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 2.4fr); }
+.bfd__h { height: 2.125rem; font-size: .875rem; color: var(--ink-3); }
+.bfd__h span:first-child { grid-column: 1 / 3; }
+.bfd__r { width: 100%; min-height: 4rem; padding-top: .625rem; padding-bottom: .625rem; border-radius: 1.125rem; font-size: 1rem; line-height: 1.35; text-align: left; transition: background .2s; }
+.bfd__r .av { width: 2.5rem; height: 2.5rem; }
+.bfd__n b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bfd__n small { display: block; margin-top: 1px; font-size: .875rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bfd__s, .bfd__w { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.bfd__s { color: var(--ink-2); }
+.bfd__d { max-width: 42.5rem; margin-top: .875rem; padding: 1rem; border-radius: 1.625rem; background: var(--soft); }
+.bfd__to { display: flex; flex-wrap: wrap; gap: .375rem; margin-bottom: .75rem; }
+.bfd__p { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; height: 2.25rem; padding: 0 .75rem 0 .25rem; border-radius: 1.125rem; background: #fff; font-size: .9375rem; white-space: nowrap; }
+.bfd__p span:not(.av) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bfd__p .av { width: 1.75rem; height: 1.75rem; font-size: .75rem; }
+.bfd__p > svg { flex: none; margin-left: -.125rem; color: var(--ink-4); transition: color .2s; }
+@media (hover: hover) { .bfd__r:hover { background: var(--soft); } .bfd__p:not(:disabled):hover > svg { color: var(--ink); } }
+.bfd__x { display: block; width: 100%; min-height: 3.25rem; padding: .875rem 1.125rem; border: 0; border-radius: 1.25rem; background: #fff; font: inherit; line-height: 1.5; resize: none; overflow: hidden; outline: none; }
+.bfd__d .btn { display: flex; margin: .75rem 0 0 auto; }
+.bfd__d--s { padding: 1.125rem .5rem .5rem; }
+.bfd__d--s > p { padding: 0 .75rem .75rem; }
+.bfd__a { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: .75rem; width: 100%; padding: .625rem .75rem; border-radius: 1.125rem; text-align: left; transition: background .2s; }
+.bfd__a .av { width: 2.25rem; height: 2.25rem; font-size: .875rem; }
+.bfd__a b { display: block; font-weight: 500; line-height: 1.35; }
+.bfd__a small { display: block; margin-top: 1px; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+@media (hover: hover) { .bfd__a:hover { background: var(--soft-2); } }
+/* жалоба */
+.tk__cq { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.tk__cw { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 1.375rem; }
+.tk__cw .chip { background: var(--soft); font-size: 1rem; }
+@media (hover: hover) { .tk__cw .chip:hover { background: var(--soft-2); color: var(--ink); } }
+.tk__cw .chip[aria-checked=true] { background: var(--ink); color: #fff; }
+/* подтверждение поверх своих чёрных сообщений с ними не сливается */
+html:has(#tkD) .toast { box-shadow: 0 0 0 .25rem #fff; }
+
+@media (min-width: 1100px) {
+  .cab.is-talks { --tks: max(var(--pad), calc((100vw - 83rem) / 2)); --tkl: 2rem; --tkr: var(--tks); --tkw: calc(var(--tks) + var(--chat)); }
+  .is-talks .cw { max-width: none; padding: 0; column-gap: 0; grid-template-columns: var(--tkw) minmax(0, 1fr); }
+  .is-talks .pg { grid-column: 1 / -1; grid-row: 1; padding: 0; }
+  .is-talks .chat { display: none; }
+  .tk { display: grid; grid-template-columns: var(--tkw) minmax(0, 1fr); height: calc(100vh - var(--ch)); height: calc(100dvh - var(--ch)); border-top: 1px solid var(--line); }
+  .tk__l { display: flex; flex-direction: column; min-height: 0; background: var(--soft); }
+  .tk__lt { flex: none; height: 5.4375rem; padding: 0 1.25rem 0 var(--tks); }
+  .tk__find { flex: none; display: flex; padding: 0 1.5rem .5rem var(--tks); }
+  .tk__ls { position: relative; flex: 1; min-height: 0; padding: .5rem .75rem 1.5rem calc(var(--tks) - .75rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 .5rem, #000 calc(100% - 1.125rem), transparent); mask-image: linear-gradient(transparent, #000 .5rem, #000 calc(100% - 1.125rem), transparent); }
+  .tk__ls::-webkit-scrollbar { display: none; }
+  .tk__r[aria-current] { background: #fff; box-shadow: 0 1px 2px rgba(17, 17, 22, .04), 0 .25rem 1rem rgba(17, 17, 22, .05); }
+  .tk__d { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: 1px solid var(--line); }
+  .tk__h { height: 5.4375rem; padding: 0 var(--tkr) 0 var(--tkl); border-bottom: 1px solid var(--line); }
+  /* поиск внутри переписки встаёт на место шапки */
+  .is-hunt .tk__h { display: none; }
+  .tk__c > .tk__s { display: none; }
+  .tk__c:has(> button) { margin-right: -1rem; }
+  .tk__u { flex: none; display: flex; align-items: center; gap: .5rem; height: 5.4375rem; padding: 0 var(--tkr) 0 var(--tkl); border-bottom: 1px solid var(--line); }
+  .tk__u .tk__f { background: var(--soft); }
+  /* значки у правого края стоят на одной линии с сообщениями и полем */
+  .tk__do .icon-btn, .tk__u > .icon-btn, .tk__y > .icon-btn { margin-right: -.75rem; }
+  /* «в смете, вернуть» стоит посередине диалога над готовыми вопросами, а не на поле */
+  .cab.is-talks ~ .toasts { left: calc(50% + (var(--chat) + 2rem) / 2); bottom: 9.5rem; }
+}
+@media (hover: hover) and (min-width: 1100px) { .tk__r:not([aria-current]):hover { background: var(--soft-2); } }
+
+/* места хватает: пометка стоит рядом с именем */
+@media (min-width: 1440px), (min-width: 1238.4px) and (hover: hover) and (pointer: fine) {
+  .tk__t { display: block; }
+  .tk__t .tk__nm { display: flex; align-items: baseline; gap: .625rem; }
+  .tk__t b { flex: 0 1 auto; }
+  .tk__t .tk__k { display: inline; }
+}
+/* планшет и телефон: список на весь экран, диалог открывается поверх */
+@media (max-width: 1099px) {
+  .cab.is-talks { --tkl: 1rem; --tkr: 1rem; }
+  .is-talks .pg { padding: 1.125rem 0 2.5rem; }
+  .tk__lt h1 { font-size: 1.875rem; }
+  .tk__ls { margin: .75rem -.75rem 0; }
+  .tk__g { margin-top: 1.5rem; }
+  .tk__r { min-height: 4.5rem; }
+  .tk__rn b { font-size: 1.0625rem; }
+  html.in-talk, html:has(#tkD), html:has(.is-seek) { overflow: hidden; }
+  /* поле поиска внизу, под большим пальцем; при поиске список занимает весь экран, а поле стоит над клавишами */
+  .is-talks .pg { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+  .tk__find { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; padding: 0 var(--pad) calc(.75rem + env(safe-area-inset-bottom)); pointer-events: none; }
+  .tk__find::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: -2.25rem; bottom: 0; background: linear-gradient(to top, #fff 45%, rgba(255, 255, 255, 0)); }
+  .tk__find .tk__f { height: 3.5rem; max-width: 40rem; margin: 0 auto; padding: 0 .375rem 0 1.25rem; border-radius: 1.75rem; box-shadow: var(--shadow-pop); pointer-events: auto; }
+  .tk__l.is-seek { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: #fff; }
+  .is-seek .tk__lt { display: none; }
+  .is-seek .tk__ls { flex: 1; min-height: 0; margin: 0; padding: .75rem calc(var(--pad) - .75rem) 1.25rem; overflow-y: auto; overscroll-behavior: contain; }
+  .is-seek .tk__find { position: relative; order: 1; flex: none; }
+  .is-seek .tk__f input:placeholder-shown + .icon-btn { display: grid; }
+  .kb .is-seek .tk__find, .kb .tk__u { padding-bottom: .5rem; }
+  .tk__d { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: #fff; animation: fade .18s ease both; }
+  .tk__h { flex-wrap: wrap; gap: 0 .25rem; padding: .5rem .5rem .5rem .375rem; border-bottom: 1px solid var(--line); }
+  .tk__b { display: grid; flex: none; }
+  .tk__y { padding-right: .5rem; }
+  .tk__who { flex: 1; gap: .75rem; min-height: 3rem; }
+  /* часы под ролью целиком: «С 8:00 до 22:00», иначе строка уходит под кнопку звонка */
+  .tk__t { column-gap: .5rem; }
+  .tk__t small { display: contents; }
+  .tk__ro { order: 1; }
+  .tk__t .live { order: 3; gap: .375rem; }
+  .tk__hl { display: none; }
+  .tk__hs { display: inline-block; }
+  .tk__hs::first-letter { text-transform: uppercase; }
+  .tk__c { order: 1; justify-content: space-between; width: 100%; margin-top: .375rem; padding: 0 .5rem .125rem .625rem; }
+  /* пометка стоит в одной строке с кнопкой, к которой относится */
+  .tk__c > .tk__s { align-items: center; gap: .375rem; font-size: 1rem; }
+  .tk__who:has(~ .tk__c > .tk__s) .tk__s { display: none; }
+  .tk__i { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .tk__q { padding-bottom: .75rem; }
+  .tk__q .chip { min-height: 2.75rem; font-size: 1rem; border-radius: 1.375rem; }
+  .tk__o { padding: 0 .75rem calc(.75rem + env(safe-area-inset-bottom)); }
+  .tk__x { padding: 0 .25rem; }
+  /* внутри переписки ищут там же, где пишут */
+  .is-hunt .tk__o, .is-hunt .tk__q { display: none; }
+  .tk__u { order: 1; flex: none; display: flex; align-items: center; gap: .25rem; padding: 0 .5rem calc(.75rem + env(safe-area-inset-bottom)) .75rem; }
+  .tk__u .tk__f { height: 3.5rem; padding-left: 1.125rem; border-radius: 1.75rem; background: var(--soft); }
+  .kb .tk__c, .kb .tk__q { display: none; }
+  .kb .tk__o { padding-bottom: .5rem; }
+  html:has(#tkD) .toasts { bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) {
+  .tm { max-width: 84%; }
+  .tm time, .tk__d8, .tm__f small { font-size: .9375rem; }
+  .tk__r time, .tk__rn small { font-size: .9375rem; }
+  .tk__rl { font-size: 1rem; line-height: 1.375rem; }
+  .tk__ph span { flex: 1 1 0; border-radius: 1rem; }
+  .tk__a .btn, .tk__x .btn { flex: 1 1 auto; }
+  .tm .mph img { width: 8rem; height: 8rem; }
+  .bfd__b { margin-top: 1.125rem; }
+  .bfd__h { display: none; }
+  .bfd__r, .bfd__b--2 > .bfd__r { grid-template-columns: 2.5rem minmax(0, 1fr); align-items: start; row-gap: .1875rem; padding-top: .75rem; padding-bottom: .75rem; }
+  .bfd__r .av { grid-row: 1 / 4; }
+  .bfd__n small { font-size: .9375rem; }
+  .bfd__s, .bfd__w { grid-column: 2; }
+  .bfd__s:empty, .bfd__w:empty { display: none; }
+  .bfd__d { padding: .75rem; border-radius: 1.5rem; }
+  .bfd__p { height: 2.75rem; padding: 0 .75rem 0 .375rem; border-radius: 1.375rem; font-size: 1rem; }
+  .bfd__p .av { width: 2rem; height: 2rem; }
+  .bfd__d .btn { width: 100%; height: 3rem; border-radius: 1.5rem; font-size: 1rem; }
+  .bfd__d--s { padding: 1rem .25rem .25rem; }
+}
+/* имя важнее номера: на телефоне остаётся трубка, нажатие всё равно звонит */
+@media (max-width: 600px) {
+  .tk__do { gap: .25rem; }
+  .tk__p { justify-content: center; width: 2.75rem; padding: 0; }
+  .tk__p b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tm--dots i, .tk__d { animation: none; } .tm p, .tm__f { transition: none; } }

@@ -1,0 +1,38 @@
+/* ---------- подрядчики строками, стадии и ответы ---------- */
+.rows > * + * { border-top: 1px solid var(--line); }
+.row--v { grid-template-columns: 3.5rem minmax(0, 1fr) auto 1.25rem; }
+.row--m { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+.row--m .row__p { text-align: right; }
+.row--m .row__p b { font-weight: 500; }
+.row--m small { display: block; font-size: .9375rem; line-height: 1.4; color: var(--ink-3); }
+.row--m .row__t b { margin: 0; }
+.mdl .row--m .row__p small { max-width: 10rem; margin-left: auto; white-space: normal; }
+.row__ph--i { display: grid; place-items: center; font-size: .9375rem; font-weight: 500; color: var(--ink-2); }
+.ds { display: inline-flex; align-items: center; gap: .375rem; font-size: .9375rem; white-space: nowrap; color: var(--ink-3); }
+.ds--ok { color: var(--ok); }
+.ds--ask, .ds--no { color: var(--ink); font-weight: 500; }
+.is-new .ds { animation: ds .7s var(--ease) both; }
+@keyframes ds { from { opacity: 0; transform: translateY(.375rem); } }
+.pan--s { margin-top: 1.5rem; }
+.ph__s + .pan, .pg--i .ph + .pan:not(.pan--s) { margin-top: 1.75rem; }
+.sc--v { margin-top: 2.25rem; }
+.sc--v h2 { margin-bottom: .375rem; }
+.sc__h { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; }
+.sc__h .lnk { min-height: 0; position: relative; }
+.sc__h .lnk::after { content: ""; position: absolute; inset: -.75rem; }
+.sc .fld { display: block; margin-top: 1.25rem; }
+textarea.inp { height: auto; min-height: 5.25rem; padding: .875rem 1.125rem; line-height: 1.45; resize: none; }
+.days--n { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .row--v, .row--m { grid-template-columns: 3rem minmax(0, 1fr) auto; column-gap: .875rem; }
+  .row--v .row__c { display: none; }
+  .row--m .row__p small { max-width: 7.25rem; white-space: normal; }
+  .pan--s { margin-left: 0; margin-right: 0; padding: 1.375rem 1.25rem 1.25rem; }
+  .pan--s .pan__h > div:first-child { padding: 0; }
+  .ph__s + .pan { margin-top: 1.5rem; }
+  .pg--i .ph + .pan:not(.pan--s) { margin: 1.375rem 0 0; padding: 1.25rem; }
+  .pg--i .ph + .pan:not(.pan--s) .pan__h > div:first-child { padding: 0; }
+  .days--n { grid-template-columns: 1fr 1fr; }
+  .sc--v { margin-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .is-new .ds { animation: none !important; } }
